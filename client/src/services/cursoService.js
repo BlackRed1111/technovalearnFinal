@@ -1,5 +1,5 @@
 
-const API_URL = "/api";
+const API_URL = "https://technova2.onrender.com/api";
 
 // PROCESAR RESPUESTAS
 async function procesarRespuesta(response) {
@@ -12,7 +12,7 @@ async function procesarRespuesta(response) {
       resultado = JSON.parse(texto);
     } catch {
       throw new Error(
-        "El servidor devolvió una respuesta inválida"
+        `El servidor devolvió una respuesta inválida. Código HTTP: ${response.status}. Respuesta: ${texto.substring(0, 200)}`
       );
     }
   }
@@ -55,7 +55,6 @@ export async function obtenerCursosDocente(docenteId) {
   return procesarRespuesta(response);
 }
 
-
 // ACTUALIZAR CURSO
 export async function actualizarCurso(cursoId, docenteId, datos) {
   const response = await fetch(
@@ -71,4 +70,3 @@ export async function actualizarCurso(cursoId, docenteId, datos) {
 
   return procesarRespuesta(response);
 }
-

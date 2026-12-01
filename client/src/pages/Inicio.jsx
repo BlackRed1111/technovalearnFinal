@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Inicio.css";
 
-const API_URL = "/api";
+const API_URL = "https://technova2.onrender.com/api";
 
 export default function Inicio() {
     const [cursos, setCursos] = useState([]);
