@@ -1,6 +1,5 @@
 
-const API_URL = "http://localhost:8080/api";
-
+const API_URL = "https://technova2.onrender.com/api";
 
 async function procesarRespuesta(response) {
   const texto = await response.text();
@@ -30,11 +29,7 @@ async function procesarRespuesta(response) {
   return resultado;
 }
 
-
-// ==========================================
 // AUTENTICACIÓN
-// ==========================================
-
 export async function iniciarSesion(datos) {
   const response = await fetch(`${API_URL}/usuarios/login`, {
     method: "POST",
@@ -47,10 +42,7 @@ export async function iniciarSesion(datos) {
   return procesarRespuesta(response);
 }
 
-// ==========================================
 // REGISTRO
-// ==========================================
-
 export async function registrarEstudiante(datos) {
   const response = await fetch(`${API_URL}/usuarios/registro`, {
     method: "POST",
@@ -63,13 +55,9 @@ export async function registrarEstudiante(datos) {
   return procesarRespuesta(response);
 }
 
-// ==========================================
-// GESTIÓN DE USUARIOS (ADMINISTRADOR)
-// ==========================================
-
+// GESTIÓN DE USUARIOS
 export async function obtenerUsuarios() {
   const response = await fetch(`${API_URL}/usuarios/gestion`);
-
   return procesarRespuesta(response);
 }
 
@@ -84,7 +72,6 @@ export async function actualizarRolUsuario(usuarioId, rol) {
 
   return procesarRespuesta(response);
 }
-
 
 export async function actualizarNombreUsuario(usuarioID, nombre) {
   const response = await fetch(

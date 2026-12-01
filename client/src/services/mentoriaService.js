@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/mentorias";
+const API_URL = "https://technova2.onrender.com/api/mentorias";
 
 async function procesarRespuesta(response) {
   const texto = await response.text();
@@ -25,13 +25,13 @@ async function procesarRespuesta(response) {
   return resultado;
 }
 
-// Estudiante: obtener transmisiones en vivo y anteriores
+// Estudiante
 export async function obtenerMentoriasEstudiante() {
   const response = await fetch(API_URL);
   return procesarRespuesta(response);
 }
 
-// Administrador: listar todas las mentorías
+// Administrador
 export async function obtenerMentoriasAdministrador(administradorID) {
   const response = await fetch(
     `${API_URL}/administrador/${administradorID}`
@@ -40,7 +40,6 @@ export async function obtenerMentoriasAdministrador(administradorID) {
   return procesarRespuesta(response);
 }
 
-// Administrador: crear mentoría
 export async function crearMentoria(administradorID, datos) {
   const response = await fetch(
     `${API_URL}/administrador/${administradorID}`,
@@ -56,7 +55,6 @@ export async function crearMentoria(administradorID, datos) {
   return procesarRespuesta(response);
 }
 
-// Administrador: editar mentoría programada
 export async function actualizarMentoria(
   mentoriaID,
   administradorID,
@@ -76,7 +74,6 @@ export async function actualizarMentoria(
   return procesarRespuesta(response);
 }
 
-// Administrador: cambiar estado
 export async function cambiarEstadoMentoria(
   mentoriaID,
   administradorID,
