@@ -7,6 +7,8 @@ import { obtenerCursosDocente } from "../services/cursoService";
 
 import "../styles/DocenteContenido.css";
 
+const API_URL = "https://technova2.onrender.com/api";
+
 const EXTENSIONES_PERMITIDAS = [
   "pdf",
   "doc",
@@ -112,7 +114,7 @@ export default function DocenteContenido() {
         obtenerCursosDocente(usuario.UsuarioID),
 
         fetch(
-          `/api/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`
+          `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`
         ).then(async (response) => {
           const data = await response.json();
 
@@ -309,7 +311,7 @@ export default function DocenteContenido() {
       datos.append("contenidoPadreId", leccionId);
 
       const response = await fetch(
-        `/api/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}/archivo`,
+        `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}/archivo`,
         {
           method: "POST",
           body: datos
@@ -339,7 +341,7 @@ export default function DocenteContenido() {
     };
 
     const response = await fetch(
-      `/api/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`,
+      `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`,
       {
         method: "POST",
         headers: {
@@ -408,7 +410,7 @@ export default function DocenteContenido() {
       }
 
       const response = await fetch(
-        `/api/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`,
+        `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`,
         {
           method: "POST",
           headers: {
@@ -496,7 +498,7 @@ export default function DocenteContenido() {
       setMensaje("");
 
       const response = await fetch(
-        `/api/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}/archivos/${archivo.ContenidoID}`
+        `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}/archivos/${archivo.ContenidoID}`
       );
 
       if (!response.ok) {
@@ -541,7 +543,7 @@ export default function DocenteContenido() {
       setMensaje("");
 
       const response = await fetch(
-        `/api/cursos/${cursoId}/contenidos/${contenido.ContenidoID}/docente/${usuario.UsuarioID}`,
+        `${API_URL}/cursos/${cursoId}/contenidos/${contenido.ContenidoID}/docente/${usuario.UsuarioID}`,
         {
           method: "DELETE"
         }

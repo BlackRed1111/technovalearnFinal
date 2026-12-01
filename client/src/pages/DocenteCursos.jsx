@@ -11,6 +11,8 @@ import {
 
 import "../styles/DocenteCursos.css";
 
+const API_URL = "https://technova2.onrender.com/api";
+
 const formularioInicial = {
   nombre: "",
   descripcion: "",
@@ -174,11 +176,11 @@ export default function DocenteCursos() {
       setMensaje("");
 
       const response = await fetch(
-        `/api/cursos/${curso.CursoID}/docente/${usuario.UsuarioID}/estado?estado=${nuevoEstado}`,
-        {
-          method: "PATCH"
-        }
-      );
+  `${API_URL}/cursos/${curso.CursoID}/docente/${usuario.UsuarioID}/estado?estado=${nuevoEstado}`,
+  {
+    method: "PATCH"
+  }
+);
 
       const texto = await response.text();
 
