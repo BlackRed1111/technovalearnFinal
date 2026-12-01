@@ -1,0 +1,30 @@
+@"
+# Frontend
+client/node_modules/
+client/dist/
+
+# Backend
+server-java/target/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Path ".gitignore" -Encoding utf8

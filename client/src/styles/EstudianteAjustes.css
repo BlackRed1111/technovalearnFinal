@@ -1,0 +1,326 @@
+
+.ajustes-estudiante {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+    color: #f4f1ff;
+}
+
+.ajustes-header {
+    margin-bottom: 28px;
+}
+
+.ajustes-etiqueta {
+    color: #b68aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ajustes-header h1 {
+    margin: 9px 0;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.ajustes-header p {
+    color: #a7a0b8;
+    font-size: 14px;
+}
+
+.ajustes-perfil-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(174, 126, 255, 0.2);
+    border-radius: 17px;
+    background: linear-gradient(
+        120deg,
+        rgba(111, 55, 190, 0.18),
+        rgba(24, 19, 42, 0.85)
+    );
+}
+
+.ajustes-perfil-avatar {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a65cff, #6334bc);
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    box-shadow: 0 0 25px rgba(157, 91, 255, 0.25);
+}
+
+.ajustes-perfil-info h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.ajustes-perfil-info p {
+    margin: 0 0 10px;
+    color: #aaa2bd;
+    font-size: 13px;
+}
+
+.ajustes-rol {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: rgba(157, 91, 255, 0.15);
+    color: #c6a3ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ajustes-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ajustes-panel {
+    padding: 25px;
+    border: 1px solid rgba(174, 126, 255, 0.16);
+    border-radius: 16px;
+    background: rgba(20, 17, 34, 0.88);
+}
+
+.ajustes-panel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.ajustes-icono {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(157, 91, 255, 0.14);
+    color: #c29aff;
+    font-size: 23px;
+}
+
+.ajustes-panel-titulo h2,
+.ajustes-sesion-panel h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.ajustes-panel-titulo p,
+.ajustes-sesion-panel p {
+    margin: 0;
+    color: #938ba8;
+    font-size: 12px;
+}
+
+.ajustes-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 21px;
+}
+
+.ajustes-campo label {
+    color: #e5def5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ajustes-campo input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid rgba(174, 126, 255, 0.23);
+    border-radius: 9px;
+    outline: none;
+    background: #171326;
+    color: #f4f1ff;
+    font-size: 13px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.ajustes-campo input:focus {
+    border-color: #a66aff;
+    box-shadow: 0 0 0 3px rgba(157, 91, 255, 0.1);
+}
+
+.ajustes-campo input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.ajustes-campo small {
+    color: #827a96;
+    font-size: 11px;
+}
+
+.ajustes-mensaje {
+    padding: 12px 14px;
+    margin: 10px 0 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.ajustes-mensaje.exito {
+    border: 1px solid rgba(65, 210, 145, 0.25);
+    background: rgba(65, 210, 145, 0.08);
+    color: #69e2aa;
+}
+
+.ajustes-mensaje.error {
+    border: 1px solid rgba(255, 91, 115, 0.25);
+    background: rgba(255, 91, 115, 0.08);
+    color: #ff8195;
+}
+
+.ajustes-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.ajustes-btn-guardar,
+.ajustes-btn-secundario,
+.ajustes-btn-cerrar {
+    min-height: 42px;
+    padding: 0 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ajustes-btn-guardar {
+    border: none;
+    background: linear-gradient(110deg, #9952ed, #713bd0);
+    color: white;
+    box-shadow: 0 5px 18px rgba(129, 65, 214, 0.2);
+}
+
+.ajustes-btn-guardar:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.ajustes-btn-secundario {
+    border: 1px solid rgba(174, 126, 255, 0.25);
+    background: transparent;
+    color: #c8bfdc;
+}
+
+.ajustes-btn-secundario:hover {
+    background: rgba(157, 91, 255, 0.1);
+}
+
+.ajustes-btn-guardar:disabled,
+.ajustes-btn-secundario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ajustes-dato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(174, 126, 255, 0.1);
+}
+
+.ajustes-dato:last-child {
+    border-bottom: none;
+}
+
+.ajustes-dato div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ajustes-dato strong {
+    color: #e8e1f5;
+    font-size: 13px;
+}
+
+.ajustes-dato span {
+    color: #9189a4;
+    font-size: 11px;
+}
+
+.ajustes-solo-lectura {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(157, 91, 255, 0.1);
+    color: #bda0f0 !important;
+}
+
+.ajustes-valor {
+    color: #c9a8ff !important;
+    font-weight: 700;
+}
+
+.ajustes-estado {
+    color: #62dda3 !important;
+    font-weight: 800;
+}
+
+.ajustes-sesion-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ajustes-btn-cerrar {
+    border: 1px solid rgba(255, 91, 115, 0.3);
+    background: rgba(255, 91, 115, 0.08);
+    color: #ff8295;
+}
+
+.ajustes-btn-cerrar:hover {
+    background: rgba(255, 91, 115, 0.16);
+}
+
+@media (max-width: 650px) {
+    .ajustes-estudiante {
+        padding: 20px 14px;
+    }
+
+    .ajustes-perfil-card,
+    .ajustes-panel {
+        padding: 19px;
+    }
+
+    .ajustes-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .ajustes-acciones button {
+        width: 100%;
+    }
+
+    .ajustes-sesion-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ajustes-btn-cerrar {
+        width: 100%;
+    }
+}

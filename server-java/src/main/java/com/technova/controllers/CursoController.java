@@ -1,0 +1,96 @@
+
+package com.technova.controllers;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.technova.dto.CursoDTO;
+import com.technova.services.CursoService;
+
+@RestController
+@RequestMapping("/api/cursos")
+@CrossOrigin(origins = "http://localhost:5173")
+public class CursoController {
+
+    private final CursoService cursoService;
+
+    public CursoController(CursoService cursoService) {
+        this.cursoService = cursoService;
+    }
+
+    @PostMapping("/docente/{docenteId}")
+    public ResponseEntity<Map<String, Object>> crearCurso(
+            @PathVariable Long docenteId,
+            @Valid @RequestBody CursoDTO datos) {
+
+        Map<String, Object> respuesta =
+            cursoService.crearCurso(docenteId, datos);
+
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(respuesta);
+    }
+
+    @PutMapping("/{cursoId}/docente/{docenteId}")
+    public ResponseEntity<Map<String, Object>> actualizarCurso(
+            @PathVariable Long cursoId,
+            @PathVariable Long docenteId,
+            @Valid @RequestBody CursoDTO datos) {
+
+        Map<String, Object> respuesta =
+            cursoService.actualizarCurso(cursoId, docenteId, datos);
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @PatchMapping("/{cursoId}/docente/{docenteId}/estado")
+    public ResponseEntity<Map<String, Object>> cambiarEstadoCurso(
+            @PathVariable Long cursoId,
+            @PathVariable Long docenteId,
+            @RequestParam String estado) {
+
+        Map<String, Object> respuesta =
+            cursoService.cambiarEstadoCurso(
+                cursoId,
+                docenteId,
+                estado
+            );
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/docente/{docenteId}")
+    public ResponseEntity<Map<String, Object>> listarCursos(
+            @PathVariable Long docenteId) {
+
+        Map<String, Object> respuesta = new HashMap<>();
+
+        respuesta.put("success", true);
+        respuesta.put(
+            "cursos",
+            cursoService.listarCursos(docenteId)
+        );
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/publicos")
+public ResponseEntity<Map<String, Object>> listarCursosPublicos() {
+
+    Map<String, Object> respuesta = new HashMap<>();
+
+    respuesta.put("success", true);
+    respuesta.put(
+        "cursos",
+        cursoService.listarCursosPublicos()
+    );
+
+    return ResponseEntity.ok(respuesta);
+}
+}

@@ -1,0 +1,11 @@
+
+POST http://localhost:8080/api/cursos/docente/2
+Content-Type: application/json
+
+{
+    "nombre": "Introducción a la programación",
+    "descripcion": "Curso básico de programación para principiantes.",
+    "categoria": "Programación",
+    "imagenURL": null,
+    "acceso": "PUBLICO"
+}
