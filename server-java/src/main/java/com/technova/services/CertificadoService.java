@@ -39,7 +39,7 @@ public class CertificadoService {
 
     private final JdbcTemplate jdbcTemplate;
 
-    @Value("${app.certificados.url-verificacion:http://localhost:5173/verificar-certificado}")
+    @Value("${app.certificados.url-verificacion:https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net/verificar-certificado}")
     private String urlVerificacion;
 
     public CertificadoService(JdbcTemplate jdbcTemplate) {

@@ -14,7 +14,7 @@ import com.technova.services.HorarioService;
 
 @RestController
 @RequestMapping("/api/estudiante/horarios")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class HorarioController {
 
     private final HorarioService horarioService;

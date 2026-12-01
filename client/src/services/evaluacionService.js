@@ -1,4 +1,4 @@
-const API_URL = "/api";
+import { API_URL } from "./api";
 
 export async function obtenerEvaluacionesDocente(cursoId, docenteId) {
   const response = await fetch(

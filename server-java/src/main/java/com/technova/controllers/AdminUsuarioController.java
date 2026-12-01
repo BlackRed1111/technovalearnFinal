@@ -18,7 +18,7 @@ import com.technova.services.AdminUsuarioService;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class AdminUsuarioController {
 
     private final AdminUsuarioService adminUsuarioService;

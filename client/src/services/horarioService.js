@@ -1,5 +1,5 @@
 
-const API_URL = "/api";
+import { API_URL } from "./api";
 
 async function procesarRespuesta(response, mensajeError) {
   const texto = await response.text();

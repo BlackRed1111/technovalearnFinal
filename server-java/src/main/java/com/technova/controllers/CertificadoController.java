@@ -19,7 +19,7 @@ import com.technova.services.CertificadoService;
 
 @RestController
 @RequestMapping("/api/certificados")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class CertificadoController {
 
     private final CertificadoService certificadoService;

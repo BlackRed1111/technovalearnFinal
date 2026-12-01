@@ -15,7 +15,7 @@ import com.technova.services.CursoService;
 
 @RestController
 @RequestMapping("/api/cursos")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class CursoController {
 
     private final CursoService cursoService;

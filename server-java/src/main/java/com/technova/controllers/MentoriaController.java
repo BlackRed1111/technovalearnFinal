@@ -23,7 +23,7 @@ import com.technova.services.MentoriaService;
 
 @RestController
 @RequestMapping("/api/mentorias")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class MentoriaController {
 
     private final MentoriaService mentoriaService;

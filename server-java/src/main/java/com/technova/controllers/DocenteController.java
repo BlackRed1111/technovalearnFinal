@@ -15,7 +15,7 @@ import com.technova.services.DocenteService;
 
 @RestController
 @RequestMapping("/api/docente")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
 public class DocenteController {
 
     private final DocenteService docenteService;

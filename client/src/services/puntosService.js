@@ -1,5 +1,5 @@
 
-const API_URL = "/api";
+import { API_URL } from "./api";
 
 function obtenerUsuarioID() {
     const usuarioGuardado = localStorage.getItem("technova_usuario");
