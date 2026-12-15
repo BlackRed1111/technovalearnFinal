@@ -16,6 +16,7 @@ import RutaProtegida from "./components/RutaProtegida";
 // ======================================================
 
 import AdminUsuarios from "./pages/AdminUsuarios";
+import AdminCursos from "./pages/AdminCursos";
 import AdminMentorias from "./pages/AdminMentorias";
 import AdminAjustes from "./pages/AdminAjustes";
 import AdminLayout from "./layouts/AdminLayout";
@@ -64,41 +65,24 @@ export default function App() {
     return (
         <Routes>
 
-            {/* ================================================= */}
             {/* PÁGINA DE INICIO PÚBLICA */}
-            {/* ================================================= */}
 
-            <Route
-                path="/"
-                element={<Inicio />}
-            />
+            <Route path="/" element={<Inicio />} />
 
-            {/* ================================================= */}
             {/* AUTENTICACIÓN */}
-            {/* ================================================= */}
 
-            <Route
-                path="/login"
-                element={<Login />}
-            />
+            <Route path="/login" element={<Login />} />
 
-            <Route
-                path="/registro"
-                element={<Registro />}
-            />
+            <Route path="/registro" element={<Registro />} />
 
-            {/* ================================================= */}
             {/* VERIFICACIÓN PÚBLICA DE CERTIFICADOS */}
-            {/* ================================================= */}
 
             <Route
                 path="/verificar-certificado"
                 element={<VerificarCertificado />}
             />
 
-            {/* ================================================= */}
             {/* ÁREA DEL ESTUDIANTE */}
-            {/* ================================================= */}
 
             <Route
                 path="/estudiante"
@@ -108,52 +92,30 @@ export default function App() {
                     </RutaProtegida>
                 }
             >
+                <Route index element={<EstudianteDashboard />} />
 
-                <Route
-                    index
-                    element={<EstudianteDashboard />}
-                />
-
-                <Route
-                    path="cursos"
-                    element={<EstudianteCursos />}
-                />
+                <Route path="cursos" element={<EstudianteCursos />} />
 
                 <Route
                     path="cursos/:cursoId/contenido"
                     element={<EstudianteContenido />}
                 />
 
-                <Route
-                    path="agenda"
-                    element={<EstudianteHorario />}
-                />
+                <Route path="agenda" element={<EstudianteHorario />} />
 
-                <Route
-                    path="puntos"
-                    element={<EstudiantePuntos />}
-                />
+                <Route path="puntos" element={<EstudiantePuntos />} />
 
-                <Route
-                    path="mentorias"
-                    element={<EstudianteMentorias />}
-                />
+                <Route path="mentorias" element={<EstudianteMentorias />} />
 
                 <Route
                     path="certificaciones"
                     element={<EstudianteCertificaciones />}
                 />
 
-                <Route
-                    path="ajustes"
-                    element={<EstudianteAjustes />}
-                />
-
+                <Route path="ajustes" element={<EstudianteAjustes />} />
             </Route>
 
-            {/* ================================================= */}
             {/* ÁREA DEL DOCENTE */}
-            {/* ================================================= */}
 
             <Route
                 path="/docente"
@@ -163,16 +125,9 @@ export default function App() {
                     </RutaProtegida>
                 }
             >
+                <Route index element={<DocenteDashboard />} />
 
-                <Route
-                    index
-                    element={<DocenteDashboard />}
-                />
-
-                <Route
-                    path="cursos"
-                    element={<DocenteCursos />}
-                />
+                <Route path="cursos" element={<DocenteCursos />} />
 
                 <Route
                     path="cursos/:cursoId/contenido"
@@ -189,36 +144,18 @@ export default function App() {
                     element={<DocenteEvaluaciones />}
                 />
 
-                <Route
-                    path="estudiantes"
-                    element={<DocenteEstudiantes />}
-                />
+                <Route path="estudiantes" element={<DocenteEstudiantes />} />
 
-                <Route
-                    path="seguimiento"
-                    element={<DocenteSeguimiento />}
-                />
+                <Route path="seguimiento" element={<DocenteSeguimiento />} />
 
-                <Route
-                    path="agenda"
-                    element={<DocenteAgenda />}
-                />
+                <Route path="agenda" element={<DocenteAgenda />} />
 
-                <Route
-                    path="mentorias"
-                    element={<DocenteMentorias />}
-                />
+                <Route path="mentorias" element={<DocenteMentorias />} />
 
-                <Route
-                    path="ajustes"
-                    element={<DocenteAjustes />}
-                />
-
+                <Route path="ajustes" element={<DocenteAjustes />} />
             </Route>
 
-            {/* ================================================= */}
             {/* ÁREA DEL ADMINISTRADOR */}
-            {/* ================================================= */}
 
             <Route
                 path="/administrador"
@@ -228,32 +165,31 @@ export default function App() {
                     </RutaProtegida>
                 }
             >
+                <Route index element={<Dashboard />} />
+
+                <Route path="usuarios" element={<AdminUsuarios />} />
+
+                <Route path="cursos" element={<AdminCursos />} />
 
                 <Route
-                    index
-                    element={<Dashboard />}
+                    path="supervision"
+                    element={
+                        <div style={{ padding: "30px" }}>
+                            <h2>Supervisión académica</h2>
+                            <p>
+                                Esta sección estará disponible cuando
+                                implementemos el módulo de supervisión.
+                            </p>
+                        </div>
+                    }
                 />
 
-                <Route
-                    path="usuarios"
-                    element={<AdminUsuarios />}
-                />
+                <Route path="mentorias" element={<AdminMentorias />} />
 
-                <Route
-                    path="mentorias"
-                    element={<AdminMentorias />}
-                />
-
-                <Route
-                    path="ajustes"
-                    element={<AdminAjustes />}
-                />
-
+                <Route path="ajustes" element={<AdminAjustes />} />
             </Route>
 
-            {/* ================================================= */}
             {/* PÁGINA NO ENCONTRADA */}
-            {/* ================================================= */}
 
             <Route
                 path="*"

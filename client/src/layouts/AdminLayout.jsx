@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +15,16 @@ const opcionesMenu = [
         nombre: "Gestión de usuarios",
         ruta: "/administrador/usuarios",
         icono: "♧"
+    },
+    {
+        nombre: "Gestión de cursos",
+        ruta: "/administrador/cursos",
+        icono: "▣"
+    },
+    {
+        nombre: "Supervisión académica",
+        ruta: "/administrador/supervision",
+        icono: "▤"
     },
     {
         nombre: "Mentorías en vivo",

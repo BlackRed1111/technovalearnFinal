@@ -81,16 +81,55 @@ public class CursoController {
     }
 
     @GetMapping("/publicos")
-public ResponseEntity<Map<String, Object>> listarCursosPublicos() {
+    public ResponseEntity<Map<String, Object>> listarCursosPublicos() {
 
-    Map<String, Object> respuesta = new HashMap<>();
+        Map<String, Object> respuesta = new HashMap<>();
 
-    respuesta.put("success", true);
-    respuesta.put(
-        "cursos",
-        cursoService.listarCursosPublicos()
-    );
+        respuesta.put("success", true);
+        respuesta.put(
+            "cursos",
+            cursoService.listarCursosPublicos()
+        );
 
-    return ResponseEntity.ok(respuesta);
-}
+        return ResponseEntity.ok(respuesta);
+    }
+
+    // ==========================================
+    // ADMINISTRADOR: LISTAR TODOS LOS CURSOS
+    // ==========================================
+
+    @GetMapping("/administrador/{administradorId}")
+    public ResponseEntity<Map<String, Object>> listarCursosAdministrador(
+            @PathVariable Long administradorId) {
+
+        Map<String, Object> respuesta = new HashMap<>();
+
+        respuesta.put("success", true);
+        respuesta.put(
+            "cursos",
+            cursoService.listarCursosAdministrador(administradorId)
+        );
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    // ==========================================
+    // ADMINISTRADOR: CAMBIAR ESTADO DE CUALQUIER CURSO
+    // ==========================================
+
+    @PatchMapping("/{cursoId}/administrador/{administradorId}/estado")
+    public ResponseEntity<Map<String, Object>> cambiarEstadoCursoAdministrador(
+            @PathVariable Long cursoId,
+            @PathVariable Long administradorId,
+            @RequestParam String estado) {
+
+        Map<String, Object> respuesta =
+            cursoService.cambiarEstadoCursoAdministrador(
+                cursoId,
+                administradorId,
+                estado
+            );
+
+        return ResponseEntity.ok(respuesta);
+    }
 }
