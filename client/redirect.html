@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autenticando - TechNova Learn</title>
+</head>
+<body>
+    <p>Completando autenticación con Microsoft...</p>
+
+    <script type="module">
+        import {
+            broadcastResponseToMainFrame
+        } from "@azure/msal-browser/redirect-bridge";
+
+        broadcastResponseToMainFrame().catch((error) => {
+            console.error("Error en Microsoft Redirect Bridge:", error);
+        });
+    </script>
+</body>
+</html>

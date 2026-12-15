@@ -5,13 +5,13 @@ export const msalConfig = {
   auth: {
     clientId: import.meta.env.VITE_MICROSOFT_CLIENT_ID,
     authority: "https://login.microsoftonline.com/consumers/",
-    redirectUri: `${window.location.origin}/`,
-    postLogoutRedirectUri: `${window.location.origin}/`,
+    redirectUri: `${window.location.origin}/redirect.html`,
+    postLogoutRedirectUri: `${window.location.origin}/`
   },
 
   cache: {
     cacheLocation: "localStorage",
-    storeAuthStateInCookie: false,
+    storeAuthStateInCookie: false
   },
 
   system: {
@@ -24,11 +24,11 @@ export const msalConfig = {
         }
       },
       logLevel: LogLevel.Error,
-      piiLoggingEnabled: false,
-    },
-  },
+      piiLoggingEnabled: false
+    }
+  }
 };
 
 export const loginRequest = {
-  scopes: ["openid", "profile", "email"],
+  scopes: ["openid", "profile", "email"]
 };
