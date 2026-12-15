@@ -8,6 +8,7 @@ import {
 
 import {
   iniciarSesion,
+  iniciarSesionMicrosoft,
   actualizarNombreUsuario
 } from "../services/authService";
 
@@ -46,26 +47,8 @@ export function AuthProvider({ children }) {
     };
   }
 
-  function guardarUsuario(datos) {
-    const usuarioActualizado = {
-      ...usuario,
-      ...datos
-    };
-
-    setUsuario(usuarioActualizado);
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(usuarioActualizado)
-    );
-
-    return usuarioActualizado;
-  }
-
-  async function login(datos) {
-    const resultado = await iniciarSesion(datos);
-
-    const usuarioAutenticado = normalizarUsuario(resultado);
+  function guardarSesion(datos) {
+    const usuarioAutenticado = normalizarUsuario(datos);
 
     setUsuario(usuarioAutenticado);
 
@@ -77,7 +60,25 @@ export function AuthProvider({ children }) {
     return usuarioAutenticado;
   }
 
-  // Actualizar nombre de la cuenta del usuario
+  // LOGIN TRADICIONAL
+  async function login(datos) {
+    const resultado = await iniciarSesion(datos);
+
+    return guardarSesion(resultado);
+  }
+
+  // LOGIN CON MICROSOFT
+  async function loginMicrosoft(idToken) {
+    if (!idToken) {
+      throw new Error("Microsoft no proporcionó un token de identificación");
+    }
+
+    const resultado = await iniciarSesionMicrosoft(idToken);
+
+    return guardarSesion(resultado);
+  }
+
+  // ACTUALIZAR NOMBRE DEL USUARIO
   async function actualizarNombre(nombre) {
     if (!usuario?.UsuarioID) {
       throw new Error("No se encontró la sesión del usuario");
@@ -94,6 +95,23 @@ export function AuthProvider({ children }) {
     });
   }
 
+  function guardarUsuario(datos) {
+    const usuarioActualizado = {
+      ...usuario,
+      ...datos
+    };
+
+    setUsuario(usuarioActualizado);
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(usuarioActualizado)
+    );
+
+    return usuarioActualizado;
+  }
+
+  // CERRAR SESIÓN DE TECHNOVA
   function logout() {
     localStorage.removeItem(STORAGE_KEY);
     setUsuario(null);
@@ -105,6 +123,7 @@ export function AuthProvider({ children }) {
         usuario,
         cargando,
         login,
+        loginMicrosoft,
         logout,
         actualizarNombre
       }}

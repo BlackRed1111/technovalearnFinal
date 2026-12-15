@@ -29,7 +29,7 @@ async function procesarRespuesta(response) {
   return resultado;
 }
 
-// AUTENTICACIÓN
+// AUTENTICACIÓN TRADICIONAL
 export async function iniciarSesion(datos) {
   const response = await fetch(`${API_URL}/usuarios/login`, {
     method: "POST",
@@ -42,7 +42,20 @@ export async function iniciarSesion(datos) {
   return procesarRespuesta(response);
 }
 
-// REGISTRO
+// AUTENTICACIÓN CON MICROSOFT
+export async function iniciarSesionMicrosoft(idToken) {
+  const response = await fetch(`${API_URL}/usuarios/microsoft`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ idToken })
+  });
+
+  return procesarRespuesta(response);
+}
+
+// REGISTRO TRADICIONAL
 export async function registrarEstudiante(datos) {
   const response = await fetch(`${API_URL}/usuarios/registro`, {
     method: "POST",
@@ -73,6 +86,7 @@ export async function actualizarRolUsuario(usuarioId, rol) {
   return procesarRespuesta(response);
 }
 
+// ACTUALIZAR NOMBRE
 export async function actualizarNombreUsuario(usuarioID, nombre) {
   const response = await fetch(
     `${API_URL}/usuarios/${usuarioID}/nombre`,

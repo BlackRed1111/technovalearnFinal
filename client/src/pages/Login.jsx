@@ -1,7 +1,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useMsal } from "@azure/msal-react";
 
+import { loginRequest } from "../config/msalConfig";
 import { useAuth } from "../context/AuthContext";
 import { rutaPorRol } from "../components/RutaProtegida";
 import "../styles/Login.css";
@@ -102,16 +104,12 @@ function PinguinoInteractivo() {
             </linearGradient>
           </defs>
 
-          {/* Sombra */}
           <ellipse cx="110" cy="240" rx="64" ry="9" fill="#000" opacity=".2" />
 
-          {/* Cuerpo */}
           <ellipse cx="110" cy="137" rx="75" ry="91" fill="url(#penguinBody)" />
 
-          {/* Barriguita */}
           <ellipse cx="110" cy="151" rx="49" ry="65" fill="#f8fafc" />
 
-          {/* Alas */}
           <ellipse
             cx="43"
             cy="143"
@@ -129,11 +127,9 @@ function PinguinoInteractivo() {
             transform="rotate(-16 177 143)"
           />
 
-          {/* Cabeza */}
           <circle cx="110" cy="65" r="54" fill="#273449" />
           <ellipse cx="110" cy="77" rx="39" ry="32" fill="#f8fafc" />
 
-          {/* Ojos y pupilas */}
           <g className="pinguino-ojos">
             <ellipse cx="93" cy="67" rx="8" ry="10" fill="white" />
             <ellipse cx="127" cy="67" rx="8" ry="10" fill="white" />
@@ -146,21 +142,17 @@ function PinguinoInteractivo() {
             </g>
           </g>
 
-          {/* Pico */}
           <path d="M99 83 Q110 95 121 83 Q110 77 99 83Z" fill="#fbbf24" />
 
-          {/* Bufanda */}
           <path
             d="M61 109 Q110 129 159 109 L153 127 Q110 146 67 127Z"
             fill="url(#penguinScarf)"
           />
           <path d="M137 124 L151 129 L145 165 L130 159Z" fill="#7c3aed" />
 
-          {/* Patitas */}
           <ellipse cx="80" cy="220" rx="23" ry="10" fill="#f59e0b" />
           <ellipse cx="140" cy="220" rx="23" ry="10" fill="#f59e0b" />
 
-          {/* Decoración */}
           <circle cx="35" cy="43" r="5" fill="#c4b5fd" />
           <path
             d="M183 46v14m-7-7h14"
@@ -254,7 +246,8 @@ function PanelPresentacion() {
 }
 
 export default function Login() {
-  const { usuario, cargando, login } = useAuth();
+  const { usuario, cargando, login, loginMicrosoft } = useAuth();
+  const { instance } = useMsal();
   const navigate = useNavigate();
 
   const [correo, setCorreo] = useState("");
@@ -298,6 +291,53 @@ export default function Login() {
       });
     } catch (err) {
       setError(err.message || "No se pudo iniciar sesión.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // INICIAR SESIÓN CON MICROSOFT
+  async function handleMicrosoftLogin() {
+    setError("");
+    setLoading(true);
+
+    try {
+      const respuestaMicrosoft = await instance.loginPopup({
+        ...loginRequest,
+        prompt: "select_account"
+      });
+
+      if (!respuestaMicrosoft.idToken) {
+        throw new Error(
+          "Microsoft no proporcionó el token de identificación."
+        );
+      }
+
+      const usuarioAutenticado = await loginMicrosoft(
+        respuestaMicrosoft.idToken
+      );
+
+      if (respuestaMicrosoft.account) {
+        instance.setActiveAccount(respuestaMicrosoft.account);
+      }
+
+      navigate(rutaPorRol(usuarioAutenticado.Rol), {
+        replace: true
+      });
+    } catch (err) {
+      console.error("Error de inicio de sesión Microsoft:", err);
+
+      if (err.errorCode === "user_cancelled") {
+        setError("Cancelaste el inicio de sesión con Microsoft.");
+      } else if (err.errorCode === "popup_window_error") {
+        setError(
+          "No se pudo abrir la ventana de Microsoft. Permite las ventanas emergentes."
+        );
+      } else {
+        setError(
+          err.message || "No se pudo iniciar sesión con Microsoft."
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -437,6 +477,43 @@ export default function Login() {
                   {loading && <span className="boton-spinner" />}
                 </button>
               </form>
+
+              {/* SEPARADOR */}
+              <div className="auth-separador">
+                <span />
+                <p>O continúa con</p>
+                <span />
+              </div>
+
+              {/* BOTÓN MICROSOFT */}
+              <button
+                type="button"
+                className="auth-microsoft"
+                onClick={handleMicrosoftLogin}
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="boton-spinner" />
+                ) : (
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path fill="#F25022" d="M1 1h10v10H1z" />
+                    <path fill="#7FBA00" d="M13 1h10v10H13z" />
+                    <path fill="#00A4EF" d="M1 13h10v10H1z" />
+                    <path fill="#FFB900" d="M13 13h10v10H13z" />
+                  </svg>
+                )}
+
+                <span>
+                  {loading
+                    ? "Conectando..."
+                    : "Continuar con Microsoft"}
+                </span>
+              </button>
 
               <p className="auth-cambio">
                 ¿Todavía no tienes una cuenta?

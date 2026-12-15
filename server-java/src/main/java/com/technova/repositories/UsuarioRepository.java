@@ -15,4 +15,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByCorreo(String correo);
 
+    Optional<Usuario> findByGoogleID(String googleID);
+
+    boolean existsByGoogleID(String googleID);
 }

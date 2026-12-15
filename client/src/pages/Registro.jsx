@@ -1,7 +1,11 @@
 
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useMsal } from "@azure/msal-react";
 
+import { loginRequest } from "../config/msalConfig";
+import { useAuth } from "../context/AuthContext";
+import { rutaPorRol } from "../components/RutaProtegida";
 import { registrarEstudiante } from "../services/authService";
 import "../styles/Login.css";
 
@@ -167,6 +171,10 @@ function PinguinoInteractivo() {
 }
 
 export default function Registro() {
+  const navigate = useNavigate();
+  const { instance } = useMsal();
+  const { loginMicrosoft } = useAuth();
+
   const [form, setForm] = useState({
     nombre: "",
     correo: "",
@@ -190,6 +198,7 @@ export default function Registro() {
     }));
   }
 
+  // REGISTRO TRADICIONAL
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -229,6 +238,56 @@ export default function Registro() {
     } catch (error) {
       setTipoMensaje("error");
       setMensaje(error.message || "No se pudo crear la cuenta.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // REGISTRO E INICIO DE SESIÓN CON MICROSOFT
+  async function handleMicrosoftRegister() {
+    setMensaje("");
+    setTipoMensaje("");
+    setLoading(true);
+
+    try {
+      const respuestaMicrosoft = await instance.loginPopup({
+        ...loginRequest,
+        prompt: "select_account"
+      });
+
+      if (!respuestaMicrosoft.idToken) {
+        throw new Error(
+          "Microsoft no proporcionó el token de identificación."
+        );
+      }
+
+      const usuarioAutenticado = await loginMicrosoft(
+        respuestaMicrosoft.idToken
+      );
+
+      if (respuestaMicrosoft.account) {
+        instance.setActiveAccount(respuestaMicrosoft.account);
+      }
+
+      navigate(rutaPorRol(usuarioAutenticado.Rol), {
+        replace: true
+      });
+    } catch (error) {
+      console.error("Error de registro con Microsoft:", error);
+
+      if (error.errorCode === "user_cancelled") {
+        setMensaje("Cancelaste el registro con Microsoft.");
+      } else if (error.errorCode === "popup_window_error") {
+        setMensaje(
+          "No se pudo abrir la ventana de Microsoft. Permite las ventanas emergentes."
+        );
+      } else {
+        setMensaje(
+          error.message || "No se pudo completar el registro con Microsoft."
+        );
+      }
+
+      setTipoMensaje("error");
     } finally {
       setLoading(false);
     }
@@ -465,7 +524,9 @@ export default function Registro() {
                     <button
                       type="button"
                       className="auth-mostrar-password"
-                      onClick={() => setMostrarConfirmacion(!mostrarConfirmacion)}
+                      onClick={() =>
+                        setMostrarConfirmacion(!mostrarConfirmacion)
+                      }
                     >
                       {mostrarConfirmacion ? "Ocultar" : "Mostrar"}
                     </button>
@@ -494,6 +555,39 @@ export default function Registro() {
                   {loading && <span className="boton-spinner" />}
                 </button>
               </form>
+
+              <div className="auth-separador">
+                <span />
+                <p>O regístrate con</p>
+                <span />
+              </div>
+
+              <button
+                type="button"
+                className="auth-microsoft"
+                onClick={handleMicrosoftRegister}
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="boton-spinner" />
+                ) : (
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path fill="#F25022" d="M1 1h10v10H1z" />
+                    <path fill="#7FBA00" d="M13 1h10v10H13z" />
+                    <path fill="#00A4EF" d="M1 13h10v10H1z" />
+                    <path fill="#FFB900" d="M13 13h10v10H13z" />
+                  </svg>
+                )}
+
+                <span>
+                  {loading ? "Conectando..." : "Continuar con Microsoft"}
+                </span>
+              </button>
 
               <p className="auth-cambio">
                 ¿Ya tienes una cuenta?

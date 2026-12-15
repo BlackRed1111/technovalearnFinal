@@ -17,11 +17,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.technova.dto.LoginUsuarioDTO;
 import com.technova.dto.RegistroUsuarioDTO;
+import com.technova.dto.MicrosoftLoginDTO;
 import com.technova.services.UsuarioService;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5173",
+        "https://technova-g3ejhkaegnhgbwcz.brazilsouth-01.azurewebsites.net"
+    }
+)
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -30,7 +36,7 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    // REGISTRO
+    // REGISTRO TRADICIONAL
     @PostMapping("/registro")
     public ResponseEntity<Map<String, Object>> registrar(
             @Valid @RequestBody RegistroUsuarioDTO datos) {
@@ -43,13 +49,24 @@ public class UsuarioController {
                 .body(respuesta);
     }
 
-    // INICIO DE SESIÓN
+    // INICIO DE SESIÓN TRADICIONAL
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> iniciarSesion(
             @Valid @RequestBody LoginUsuarioDTO datos) {
 
         Map<String, Object> respuesta =
                 usuarioService.iniciarSesion(datos);
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    // INICIO DE SESIÓN Y REGISTRO CON MICROSOFT
+    @PostMapping("/microsoft")
+    public ResponseEntity<Map<String, Object>> iniciarSesionMicrosoft(
+            @Valid @RequestBody MicrosoftLoginDTO datos) {
+
+        Map<String, Object> respuesta =
+                usuarioService.iniciarSesionMicrosoft(datos);
 
         return ResponseEntity.ok(respuesta);
     }

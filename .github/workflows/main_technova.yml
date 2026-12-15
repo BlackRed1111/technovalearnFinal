@@ -33,6 +33,8 @@ jobs:
 
       - name: Build React application
         working-directory: client
+        env:
+          VITE_MICROSOFT_CLIENT_ID: ${{ vars.VITE_MICROSOFT_CLIENT_ID }}
         run: npm run build
 
       - name: Upload production files
