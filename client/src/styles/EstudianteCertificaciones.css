@@ -1035,3 +1035,62 @@
         flex-direction: column;
     }
 }
+
+/* =========================================================
+   Pegar AL FINAL de EstudianteCertificaciones.css
+========================================================= */
+.certificaciones-pagina { padding: 26px clamp(14px, 2.5vw, 36px); background-color: #1b1830; }
+
+/* Cabecera y resumen más compactos */
+.certificaciones-encabezado { margin-bottom: 20px; padding: 26px 30px; border: 1px solid rgba(185, 165, 240, .22); border-radius: 20px; background: linear-gradient(115deg, #3b3268, #2a2548 60%, #24434a); }
+.certificaciones-encabezado p { color: #cfc8e6; }
+.certificaciones-resumen { gap: 14px; margin-bottom: 20px; }
+.certificaciones-resumen-card { min-height: 90px; padding: 18px 22px; background: #282341; }
+.certificaciones-resumen-card:nth-child(2) .certificaciones-resumen-icono { color: #a8e0d0; background: rgba(168, 224, 208, .14); }
+.certificaciones-listado { padding: 22px; background: #232039; }
+.certificaciones-listado-encabezado { margin-bottom: 20px; }
+
+/* Tarjetas */
+.certificaciones-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.certificado-card { display: flex; flex-direction: column; background: #282341; }
+.certificado-card-contenido { flex: 1; }
+.certificado-card-contenido h3, .certificado-card-contenido > p { min-height: 0; }
+
+/* Diploma tipo papel */
+.certificado-vista { padding: 18px; background: #1f1b36; }
+.certificado-vista-marco { min-height: 270px; padding: 24px 22px; border: 7px solid #4b3d85; outline: 1px solid #b08a45; outline-offset: -13px; background: radial-gradient(circle at center, #fffefa 40%, #f1eadb); box-shadow: 0 14px 28px rgba(5, 3, 18, .45); }
+.certificado-vista-marco::before, .certificado-vista-marco::after { width: 150px; height: 150px; border: 18px double rgba(112, 90, 180, .1); }
+.certificado-vista-esquina { width: 24px; height: 24px; border-color: #b08a45; }
+.certificado-vista-esquina-1, .certificado-vista-esquina-2 { top: 13px; }
+.certificado-vista-esquina-3, .certificado-vista-esquina-4 { bottom: 13px; }
+.certificado-vista-esquina-1, .certificado-vista-esquina-3 { left: 13px; }
+.certificado-vista-esquina-2, .certificado-vista-esquina-4 { right: 13px; }
+.certificado-vista-logo { color: #3b2f72; }
+.certificado-vista-logo small { color: #6b5aa8; }
+.certificado-vista-linea { width: 90px; height: 2px; margin: 9px 0; background: linear-gradient(90deg, transparent, #b08a45, transparent); }
+.certificado-vista-titulo { color: #765a22; font-size: 9px; }
+.certificado-vista-marco h3 { margin: 4px 0 8px; color: #2a2150; font-size: 26px; letter-spacing: 3px; }
+.certificado-vista-marco > p { max-width: 92%; padding-bottom: 5px; border-bottom: 1px solid #c8b27c; color: #3b2f72; font-size: 16px; line-height: 1.35; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.certificado-vista-sello { flex-direction: column; justify-content: center; gap: 0; width: 56px; height: 56px; margin-top: 11px; padding: 0; border: 3px double #fff4d2; border-radius: 50%; background: #9c7732; color: #fff; box-shadow: 0 0 0 3px #9c7732; }
+.certificado-vista-sello small { font-size: 6px; letter-spacing: .5px; }
+.certificado-vista-pie { color: #6d6288; }
+
+/* Un solo certificado: diploma e información lado a lado */
+@media (min-width: 1100px) {
+    .certificado-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto 1fr auto; }
+    .certificado-card:only-child .certificado-card-superior { grid-column: 1 / -1; }
+    .certificado-card:only-child .certificado-vista { grid-column: 1; grid-row: 2 / 4; display: flex; }
+    .certificado-card:only-child .certificado-vista-marco { flex: 1; }
+    .certificado-card:only-child .certificado-vista-marco h3 { font-size: 36px; }
+    .certificado-card:only-child:hover { transform: none; }
+}
+
+/* Textos pequeños más legibles */
+.certificado-card-numero, .certificado-fecha span, .certificado-codigo-encabezado > span:first-child { color: #bdb4d8; }
+.certificado-codigo-valor small { font-family: Consolas, monospace; font-size: 11px; }
+
+@media (max-width: 650px) {
+    .certificaciones-encabezado { padding: 20px 17px; }
+    .certificado-vista { padding: 11px; }
+    .certificado-vista-marco h3 { font-size: 21px; }
+}
