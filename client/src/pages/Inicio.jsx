@@ -115,15 +115,8 @@ export default function Inicio() {
                         </ul>
                     </div>
 
-                    <div className="inicio-mascot">
-                        <div className="inicio-bubble">¡Hola! Aprende conmigo</div>
-                        <div className="inicio-penguin"><Pinguino /></div>
-                        <div className="inicio-terminal">
-                            <span>&lt;</span> Learn <span>/&gt;</span> Tu compañero de aprendizaje
-                        </div>
-                    </div>
-
-                    <div className="inicio-panel">
+                    <div className="inicio-escena">
+                        <div className="inicio-panel">
                         <div className="inicio-panel-top"><i /><i /><i /><span>TechNova Learn</span></div>
                         <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000" alt="Aprendizaje y tecnología" />
                         <small>Learning platform</small>
@@ -131,6 +124,14 @@ export default function Inicio() {
                         <div className="inicio-progress"><span /></div>
                         <div className="inicio-note"><b>✦</b><div><strong>Aprendizaje continuo</strong>Desarrolla tu potencial</div></div>
                         <div className="inicio-note"><b>✓</b><div><strong>Tu progreso importa</strong>Avanza paso a paso</div></div>
+                    </div>
+                        <div className="inicio-mascot">
+                        <div className="inicio-bubble">¡Hola! Aprende conmigo</div>
+                        <div className="inicio-penguin"><Pinguino /></div>
+                        <div className="inicio-terminal">
+                            <span>&lt;</span> Learn <span>/&gt;</span> Tu compañero de aprendizaje
+                        </div>
+                    </div>
                     </div>
                 </div>
             </section>
