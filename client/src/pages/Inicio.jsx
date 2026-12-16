@@ -24,9 +24,12 @@ function Pinguino() {
     return (
         <svg viewBox="0 0 300 330" role="img" aria-label="Pingüino tecnológico de TechNova Learn">
             <ellipse cx="150" cy="315" rx="80" ry="10" fill="#000" opacity=".3" />
+            <path d="M80 158q-40 18-24 78 10 24 44 8l8-60z" fill="#9d8bd8" />
             <path d="M75 140C75 75 108 42 150 42s75 33 75 98l5 112c2 38-34 55-80 55s-82-17-80-55z" fill="#24385c" stroke="#5eead4" strokeWidth="4" />
             <path d="M103 162c0-40 20-56 47-56s47 16 47 56l5 88c1 27-23 38-52 38s-53-11-52-38z" fill="#eef6ff" />
             <path d="M78 160q-32 14-24 62 6 30 34 30l16-42zM222 160q32 14 24 62-6 30-34 30l-16-42z" fill="#1a2a47" />
+            <g fill="#f3a9c6" opacity=".7"><ellipse cx="110" cy="143" rx="10" ry="5" /><ellipse cx="190" cy="143" rx="10" ry="5" /></g>
+            <path d="M250 50l7 14 15 4-15 5-7 14-6-14-15-5 15-4zM42 262l5 10 11 3-11 4-5 10-4-10-11-4 11-3z" fill="#a896e8" />
             <g fill="#101a2e"><ellipse cx="127" cy="120" rx="10" ry="13" /><ellipse cx="173" cy="120" rx="10" ry="13" /></g>
             <g fill="#fff"><circle cx="130" cy="116" r="4" /><circle cx="176" cy="116" r="4" /></g>
             <path d="M135 139q15-11 30 0l-15 15z" fill="#fbbf65" />
@@ -94,7 +97,8 @@ export default function Inicio() {
             <section className="inicio-hero">
                 <div className="inicio-container inicio-hero-content">
                     <div>
-                        <h1>Aprende nuevas habilidades, <span>construye tu futuro.</span></h1>
+                        <span className="inicio-label">Plataforma de aprendizaje online</span>
+<h1>Aprende nuevas habilidades, <span>construye tu futuro.</span></h1>
                         <p>
                             Descubre nuevas oportunidades de aprendizaje con TechNova Learn.
                             Accede a cursos, desarrolla tus conocimientos, realiza evaluaciones
@@ -107,7 +111,7 @@ export default function Inicio() {
                         <ul className="inicio-trust">
                             <li>Cursos organizados</li>
                             <li>Seguimiento académico</li>
-                            <li>A tu propio ritmo</li>
+                            <li>Aprende a tu propio ritmo, desde cualquier lugar</li>
                         </ul>
                     </div>
 
@@ -115,8 +119,18 @@ export default function Inicio() {
                         <div className="inicio-bubble">¡Hola! Aprende conmigo</div>
                         <div className="inicio-penguin"><Pinguino /></div>
                         <div className="inicio-terminal">
-                            <span>&gt;</span> tu_compañero_de_aprendizaje<i />
+                            <span>&lt;</span> Learn <span>/&gt;</span> Tu compañero de aprendizaje
                         </div>
+                    </div>
+
+                    <div className="inicio-panel">
+                        <div className="inicio-panel-top"><i /><i /><i /><span>TechNova Learn</span></div>
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000" alt="Aprendizaje y tecnología" />
+                        <small>Learning platform</small>
+                        <h3>Tu siguiente nivel comienza aquí.</h3>
+                        <div className="inicio-progress"><span /></div>
+                        <div className="inicio-note"><b>✦</b><div><strong>Aprendizaje continuo</strong>Desarrolla tu potencial</div></div>
+                        <div className="inicio-note"><b>✓</b><div><strong>Tu progreso importa</strong>Avanza paso a paso</div></div>
                     </div>
                 </div>
             </section>
@@ -139,7 +153,8 @@ export default function Inicio() {
                 <div className="inicio-container">
                     <div className="inicio-heading">
                         <div>
-                            <h2>Explora nuestros cursos</h2>
+                            <span className="inicio-label">Aprende algo nuevo</span>
+<h2>Explora nuestros cursos.</h2>
                             <p>Descubre contenidos diseñados para desarrollar tus conocimientos y habilidades.</p>
                         </div>
                         <Link to="/registro" className="inicio-link">Comenzar a aprender</Link>
@@ -180,10 +195,13 @@ export default function Inicio() {
                                             <span className="inicio-category">{curso.Categoria || "General"}</span>
                                         </div>
                                         <div className="inicio-course-body">
-                                            <small>{Number(curso.totalEstudiantes ?? 0)} estudiantes</small>
+                                            <small><span>✦ TechNova Learn</span><span>{Number(curso.totalEstudiantes ?? 0)} estudiantes</span></small>
                                             <h3>{nombre}</h3>
                                             <p>{curso.Descripcion || "Descubre los contenidos y desarrolla nuevas habilidades."}</p>
-                                            <Link to="/login" className="inicio-link">Ver curso</Link>
+                                            <div className="inicio-course-footer">
+                                                <span>Curso disponible</span>
+                                                <Link to="/login" className="inicio-link">Ver curso →</Link>
+                                            </div>
                                         </div>
                                     </article>
                                 );
@@ -197,11 +215,24 @@ export default function Inicio() {
                 </div>
             </section>
 
+            <section className="inicio-section">
+                <div className="inicio-container">
+                    <div className="inicio-heading"><h2>Cómo empezar</h2></div>
+                    <ol className="inicio-steps">
+                        <li><strong>Crea tu cuenta</strong>Regístrate en la plataforma.</li>
+                        <li><strong>Elige un curso</strong>Explora los contenidos disponibles.</li>
+                        <li><strong>Aprende y practica</strong>Revisa las lecciones y rinde tus evaluaciones.</li>
+                        <li><strong>Obtén tu certificado</strong>Cumple los requisitos de finalización.</li>
+                    </ol>
+                </div>
+            </section>
+
             <section className="inicio-section inicio-section-alt">
                 <div className="inicio-container">
                     <div className="inicio-heading">
                         <div>
-                            <h2>Todo lo que necesitas para avanzar</h2>
+                            <span className="inicio-label">Una nueva forma de aprender</span>
+<h2>Todo lo que necesitas para avanzar.</h2>
                             <p>Una plataforma que reúne herramientas para acompañarte durante tu aprendizaje.</p>
                         </div>
                     </div>
@@ -219,15 +250,19 @@ export default function Inicio() {
 
             <section className="inicio-section">
                 <div className="inicio-container inicio-about">
-                    <pre className="inicio-code">
+                    <div className="inicio-code">
+                    <pre>
                         <b>const</b> learning = {"{"}{"\n"}
                         {"  "}future: <em>"technology"</em>,{"\n"}
                         {"  "}growth: <em>"continuous"</em>,{"\n"}
                         {"  "}success: <em>true</em>{"\n"}
                         {"};"}
                     </pre>
+                    <p>✦ Aprende. Practica. Avanza.</p>
+                    </div>
                     <div>
-                        <h2>La tecnología y el aprendizaje en un solo lugar</h2>
+                        <span className="inicio-label">Conoce TechNova Learn</span>
+<h2>La tecnología y el aprendizaje en un solo lugar</h2>
                         <p>
                             TechNova Learn es una plataforma de aprendizaje virtual diseñada para
                             conectar a estudiantes y docentes mediante cursos, contenidos educativos,
@@ -243,7 +278,8 @@ export default function Inicio() {
             </section>
 
             <section className="inicio-container inicio-cta">
-                <h2>Es momento de llevar tus conocimientos al siguiente nivel.</h2>
+                <span className="inicio-label">Tu futuro comienza hoy</span>
+<h2>Es momento de llevar tus conocimientos al siguiente nivel.</h2>
                 <p>Únete a TechNova Learn y comienza a construir nuevas oportunidades.</p>
                 <Link to="/registro" className="inicio-btn inicio-btn-primary inicio-btn-large">Comenzar ahora</Link>
             </section>
