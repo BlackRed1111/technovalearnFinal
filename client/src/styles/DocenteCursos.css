@@ -769,3 +769,189 @@
     padding: 12px;
   }
 }
+
+
+
+/* =========================================================
+   CORRECCIÓN DEL EDITOR DE DESCRIPCIÓN DEL CURSO
+========================================================= */
+
+/* Contenedor principal */
+.dc-descripcion-editor {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #373047;
+  border-radius: 10px;
+  background: #100d19;
+}
+
+/* Barra de herramientas */
+.dc-descripcion-editor .contenido-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #373047;
+  background: #191425;
+}
+
+/* Grupos de herramientas */
+.dc-descripcion-editor .contenido-editor-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Evitar que los estilos del formulario deformen los select */
+.dc-descripcion-editor .contenido-editor-toolbar select {
+  width: auto;
+  min-width: 105px;
+  max-width: 165px;
+  height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #494057;
+  border-radius: 7px;
+  background: #100d19;
+  color: #f4efff;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+/* Botones */
+.dc-descripcion-editor .contenido-editor-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #494057;
+  border-radius: 7px;
+  background: #25202f;
+  color: #e9e1f7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dc-descripcion-editor .contenido-editor-toolbar button:hover:not(:disabled) {
+  border-color: #a477ed;
+  background: #38294e;
+}
+
+/* Selector de color */
+.dc-descripcion-editor .contenido-editor-toolbar .contenido-editor-color {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  min-width: 45px;
+  margin: 0;
+  padding: 4px 7px;
+  border: 1px solid #494057;
+  border-radius: 7px;
+  background: #25202f;
+  color: #ffffff;
+}
+
+.dc-descripcion-editor .contenido-editor-toolbar .contenido-editor-color input[type="color"] {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Área donde se escribe */
+.dc-descripcion-editor .ProseMirror,
+.dc-descripcion-editor .contenido-editor-area {
+  display: block;
+  width: 100%;
+  min-height: 230px;
+  box-sizing: border-box;
+  padding: 18px;
+  outline: none;
+  background: #100d19;
+  color: #f4efff;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  cursor: text;
+}
+
+/* Párrafos */
+.dc-descripcion-editor .ProseMirror p {
+  margin: 0 0 12px;
+  color: inherit;
+}
+
+/* Encabezados */
+.dc-descripcion-editor .ProseMirror h1,
+.dc-descripcion-editor .ProseMirror h2,
+.dc-descripcion-editor .ProseMirror h3 {
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+/* Listas */
+.dc-descripcion-editor .ProseMirror ul,
+.dc-descripcion-editor .ProseMirror ol {
+  padding-left: 25px;
+}
+
+/* Tablas */
+.dc-descripcion-editor .ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.dc-descripcion-editor .ProseMirror th,
+.dc-descripcion-editor .ProseMirror td {
+  min-width: 75px;
+  padding: 9px;
+  border: 1px solid #66527f;
+  color: #f4efff;
+}
+
+.dc-descripcion-editor .ProseMirror th {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* Pie del editor */
+.dc-descripcion-editor .contenido-editor-pie {
+  padding: 9px 14px;
+  border-top: 1px solid #373047;
+  color: #948ba5;
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dc-descripcion-editor .contenido-editor-toolbar {
+    gap: 6px;
+    padding: 9px;
+  }
+
+  .dc-descripcion-editor .contenido-editor-toolbar select {
+    max-width: 135px;
+    min-width: 90px;
+  }
+
+  .dc-descripcion-editor .ProseMirror {
+    min-height: 180px;
+    padding: 12px;
+  }
+}
