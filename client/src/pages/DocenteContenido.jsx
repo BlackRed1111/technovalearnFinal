@@ -24,7 +24,6 @@ import DOMPurify from "dompurify";
 
 import "../styles/DocenteContenido.css";
 
-
 const API_URL = "https://technova2.onrender.com/api";
 
 const EXTENSIONES_PERMITIDAS = [
@@ -123,51 +122,61 @@ function obtenerTipoVideo(url) {
 ========================================================= */
 
 function EditorTexto({ value, onChange }) {
-  const editor = useEditor(
-    {
-      extensions: [
-        StarterKit,
-        TextStyle,
-        Color,
-        FontFamily,
-        FontSize,
-        TextAlign.configure({
-          types: ["heading", "paragraph"]
-        }),
-        Table.configure({
-          resizable: true
-        }),
-        TableRow,
-        TableHeader,
-        TableCell
-      ],
-      content: value || "",
-      onUpdate: ({ editor: editorActual }) => {
-        onChange(editorActual.getHTML());
-      },
-      editorProps: {
-        attributes: {
-          class: "contenido-editor-area",
-          spellcheck: "true"
-        }
-      }
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      TextStyle,
+      Color,
+      FontFamily,
+      FontSize,
+      TextAlign.configure({
+        types: ["heading", "paragraph"]
+      }),
+      Table.configure({
+        resizable: true
+      }),
+      TableRow,
+      TableHeader,
+      TableCell
+    ],
+    content: value || "",
+    onUpdate: ({ editor: editorActual }) => {
+      onChange(editorActual.getHTML());
     },
-    []
-  );
+    editorProps: {
+      attributes: {
+        class: "contenido-editor-area",
+        spellcheck: "true"
+      }
+    }
+  });
 
   if (!editor) {
-    return <div className="contenido-editor-cargando">Preparando editor...</div>;
+    return (
+      <div className="contenido-editor-cargando">
+        Preparando editor...
+      </div>
+    );
   }
 
   function aplicarTamano(tamano) {
     if (!tamano) {
-      editor.chain().focus().setMark("textStyle", { fontSize: null }).run();
+      editor
+        .chain()
+        .focus()
+        .setMark("textStyle", { fontSize: null })
+        .run();
+
       return;
     }
 
-    editor.chain().focus().setMark("textStyle", {
-      fontSize: tamano
-    }).run();
+    editor
+      .chain()
+      .focus()
+      .setMark("textStyle", {
+        fontSize: tamano
+      })
+      .run();
   }
 
   function aplicarFuente(fuente) {
@@ -187,6 +196,7 @@ function EditorTexto({ value, onChange }) {
   return (
     <div className="contenido-editor">
       <div className="contenido-editor-toolbar">
+
         <div className="contenido-editor-grupo">
           <button
             type="button"
@@ -263,6 +273,7 @@ function EditorTexto({ value, onChange }) {
             title="Color de texto"
           >
             <span>A</span>
+
             <input
               type="color"
               defaultValue="#25233a"
@@ -276,7 +287,12 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Quitar formato"
             onClick={() => {
-              editor.chain().focus().unsetAllMarks().clearNodes().run();
+              editor
+                .chain()
+                .focus()
+                .unsetAllMarks()
+                .clearNodes()
+                .run();
             }}
           >
             Tx
@@ -296,8 +312,12 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Título 1"
-            className={editor.isActive("heading", { level: 1 }) ? "activo" : ""}
-            onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+            className={
+              editor.isActive("heading", { level: 1 }) ? "activo" : ""
+            }
+            onClick={() =>
+              editor.chain().focus().toggleHeading({ level: 1 }).run()
+            }
           >
             H1
           </button>
@@ -305,8 +325,12 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Título 2"
-            className={editor.isActive("heading", { level: 2 }) ? "activo" : ""}
-            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+            className={
+              editor.isActive("heading", { level: 2 }) ? "activo" : ""
+            }
+            onClick={() =>
+              editor.chain().focus().toggleHeading({ level: 2 }).run()
+            }
           >
             H2
           </button>
@@ -314,8 +338,12 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Título 3"
-            className={editor.isActive("heading", { level: 3 }) ? "activo" : ""}
-            onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+            className={
+              editor.isActive("heading", { level: 3 }) ? "activo" : ""
+            }
+            onClick={() =>
+              editor.chain().focus().toggleHeading({ level: 3 }).run()
+            }
           >
             H3
           </button>
@@ -325,7 +353,9 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Alinear a la izquierda"
-            onClick={() => editor.chain().focus().setTextAlign("left").run()}
+            onClick={() =>
+              editor.chain().focus().setTextAlign("left").run()
+            }
           >
             ≡
           </button>
@@ -333,7 +363,9 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Centrar"
-            onClick={() => editor.chain().focus().setTextAlign("center").run()}
+            onClick={() =>
+              editor.chain().focus().setTextAlign("center").run()
+            }
           >
             ☰
           </button>
@@ -341,7 +373,9 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Alinear a la derecha"
-            onClick={() => editor.chain().focus().setTextAlign("right").run()}
+            onClick={() =>
+              editor.chain().focus().setTextAlign("right").run()
+            }
           >
             ≡
           </button>
@@ -349,7 +383,9 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Justificar"
-            onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+            onClick={() =>
+              editor.chain().focus().setTextAlign("justify").run()
+            }
           >
             ▤
           </button>
@@ -360,7 +396,9 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Lista con viñetas"
             className={editor.isActive("bulletList") ? "activo" : ""}
-            onClick={() => editor.chain().focus().toggleBulletList().run()}
+            onClick={() =>
+              editor.chain().focus().toggleBulletList().run()
+            }
           >
             • Lista
           </button>
@@ -369,7 +407,9 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Lista numerada"
             className={editor.isActive("orderedList") ? "activo" : ""}
-            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+            onClick={() =>
+              editor.chain().focus().toggleOrderedList().run()
+            }
           >
             1. Lista
           </button>
@@ -377,7 +417,9 @@ function EditorTexto({ value, onChange }) {
           <button
             type="button"
             title="Cita"
-            onClick={() => editor.chain().focus().toggleBlockquote().run()}
+            onClick={() =>
+              editor.chain().focus().toggleBlockquote().run()
+            }
           >
             ❝
           </button>
@@ -396,7 +438,9 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Agregar fila"
             disabled={!editor.isActive("table")}
-            onClick={() => editor.chain().focus().addRowAfter().run()}
+            onClick={() =>
+              editor.chain().focus().addRowAfter().run()
+            }
           >
             + Fila
           </button>
@@ -405,7 +449,9 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Agregar columna"
             disabled={!editor.isActive("table")}
-            onClick={() => editor.chain().focus().addColumnAfter().run()}
+            onClick={() =>
+              editor.chain().focus().addColumnAfter().run()
+            }
           >
             + Columna
           </button>
@@ -414,7 +460,9 @@ function EditorTexto({ value, onChange }) {
             type="button"
             title="Eliminar tabla"
             disabled={!editor.isActive("table")}
-            onClick={() => editor.chain().focus().deleteTable().run()}
+            onClick={() =>
+              editor.chain().focus().deleteTable().run()
+            }
           >
             × Tabla
           </button>
@@ -827,7 +875,11 @@ export default function DocenteContenido() {
 
       if (esLeccion) {
         datos.contenidoPadreID = moduloSeleccionado.ContenidoID;
-        datos.textoContenido = formulario.textoContenido;
+
+        // Guardar HTML sanitizado.
+        datos.textoContenido = DOMPurify.sanitize(
+          formulario.textoContenido || ""
+        );
       }
 
       const esEdicion = tipoFormulario === "EDITAR_LECCION";
@@ -950,6 +1002,7 @@ export default function DocenteContenido() {
       const enlace = document.createElement("a");
       enlace.href = url;
       enlace.download = archivo.NombreArchivo || archivo.Titulo;
+
       document.body.appendChild(enlace);
       enlace.click();
       enlace.remove();
@@ -1077,6 +1130,7 @@ export default function DocenteContenido() {
         <div className="contenido-alerta contenido-alerta-exito">
           <span>✓</span>
           {mensaje}
+
           <button
             type="button"
             onClick={() => setMensaje("")}
@@ -1091,6 +1145,7 @@ export default function DocenteContenido() {
         <div className="contenido-alerta contenido-alerta-error">
           <span>!</span>
           {error}
+
           <button
             type="button"
             onClick={() => setError("")}
@@ -1104,6 +1159,7 @@ export default function DocenteContenido() {
       <section className="contenido-estadisticas">
         <article className="contenido-stat">
           <div className="contenido-stat-icono icono-cian">▤</div>
+
           <div>
             <span>MÓDULOS</span>
             <strong>{modulos.length.toString().padStart(2, "0")}</strong>
@@ -1113,6 +1169,7 @@ export default function DocenteContenido() {
 
         <article className="contenido-stat">
           <div className="contenido-stat-icono icono-violeta">▷</div>
+
           <div>
             <span>LECCIONES</span>
             <strong>{totalLecciones.toString().padStart(2, "0")}</strong>
@@ -1122,6 +1179,7 @@ export default function DocenteContenido() {
 
         <article className="contenido-stat">
           <div className="contenido-stat-icono icono-verde">◈</div>
+
           <div>
             <span>MATERIALES</span>
             <strong>{totalArchivos.toString().padStart(2, "0")}</strong>
@@ -1275,6 +1333,7 @@ export default function DocenteContenido() {
 
                             <div>
                               <strong>{archivo.name}</strong>
+
                               <small>
                                 {(archivo.size / (1024 * 1024)).toFixed(2)} MB
                               </small>
@@ -1373,7 +1432,9 @@ export default function DocenteContenido() {
         {modulos.length === 0 ? (
           <div className="contenido-vacio">
             <div className="contenido-vacio-icono">▤</div>
+
             <h3>Comienza a construir tu curso</h3>
+
             <p>
               Todavía no tienes módulos registrados.
               Crea el primero para organizar tus lecciones.

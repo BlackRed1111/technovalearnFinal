@@ -1792,3 +1792,40 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* =========================================================
+   AJUSTES FINALES DEL EDITOR ENRIQUECIDO
+========================================================= */
+
+/* Respeta alineaciones configuradas desde Tiptap */
+.contenido-editor .ProseMirror [style*="text-align"],
+.contenido-texto [style*="text-align"] {
+  text-align: inherit;
+}
+
+/* Conserva los tamaños de fuente elegidos en el editor */
+.contenido-editor .ProseMirror span[style*="font-size"],
+.contenido-texto span[style*="font-size"] {
+  font-size: inherit;
+}
+
+/* Tablas adaptables */
+.contenido-editor .ProseMirror table,
+.contenido-texto table {
+  max-width: 100%;
+}
+
+/* Evita que las tablas deformen el contenido en móviles */
+@media (max-width: 600px) {
+  .contenido-editor .ProseMirror,
+  .contenido-texto {
+    overflow-x: auto;
+  }
+
+  .contenido-editor .ProseMirror table,
+  .contenido-texto table {
+    min-width: 450px;
+  }
+}
