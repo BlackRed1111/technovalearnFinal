@@ -1,3 +1,4 @@
+
 .estudiante-dashboard {
     --dash-bg: #0b0913;
     --dash-panel: #15111f;
@@ -600,16 +601,78 @@
     line-height: 1.45;
 }
 
+/* DESCRIPCIÓN ENRIQUECIDA DEL CURSO */
+
 .dashboard-curso-descripcion {
-    display: -webkit-box;
     min-height: 37px;
+    max-height: 37px;
     overflow: hidden;
     margin: 0;
     color: #968ba6;
     font-size: 10px;
     line-height: 1.7;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+}
+
+/* Normaliza los elementos HTML que genera el editor */
+
+.dashboard-curso-descripcion p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.dashboard-curso-descripcion p + p {
+    margin-top: 2px;
+}
+
+.dashboard-curso-descripcion h1,
+.dashboard-curso-descripcion h2,
+.dashboard-curso-descripcion h3,
+.dashboard-curso-descripcion h4,
+.dashboard-curso-descripcion h5,
+.dashboard-curso-descripcion h6 {
+    margin: 0;
+    color: #c5a5ff;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.dashboard-curso-descripcion ul,
+.dashboard-curso-descripcion ol {
+    margin: 0;
+    padding-left: 15px;
+}
+
+.dashboard-curso-descripcion li {
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-curso-descripcion strong,
+.dashboard-curso-descripcion b {
+    color: #d6c5f2;
+    font-weight: 800;
+}
+
+.dashboard-curso-descripcion em,
+.dashboard-curso-descripcion i {
+    font-style: italic;
+}
+
+.dashboard-curso-descripcion u {
+    text-decoration: underline;
+}
+
+.dashboard-curso-descripcion a {
+    color: #c5a5ff;
+    text-decoration: underline;
+}
+
+.dashboard-curso-descripcion blockquote {
+    margin: 0;
+    padding-left: 7px;
+    border-left: 2px solid #a879ff;
 }
 
 .dashboard-curso-progreso-info {

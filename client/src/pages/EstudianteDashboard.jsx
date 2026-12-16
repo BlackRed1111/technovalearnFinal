@@ -1,6 +1,16 @@
+
 import { useEffect, useState } from "react";
+import DOMPurify from "dompurify";
 import { obtenerDashboardEstudiante } from "../services/estudianteService";
 import "../styles/EstudianteDashboard.css";
+
+function sanitizarDescripcion(html) {
+    if (!html) return "";
+
+    return DOMPurify.sanitize(String(html), {
+        USE_PROFILES: { html: true }
+    });
+}
 
 function Icono({ children, className = "" }) {
     return (
@@ -301,10 +311,17 @@ function EstudianteDashboard() {
 
                                         <h3>{curso.NombreCurso}</h3>
 
-                                        <p className="dashboard-curso-descripcion">
-                                            {curso.Descripcion ||
-                                                "Continúa desarrollando tus conocimientos y habilidades."}
-                                        </p>
+                                        <div className="dashboard-curso-descripcion">
+                                            {curso.Descripcion ? (
+                                                <div
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: sanitizarDescripcion(curso.Descripcion)
+                                                    }}
+                                                />
+                                            ) : (
+                                                "Continúa desarrollando tus conocimientos y habilidades."
+                                            )}
+                                        </div>
 
                                         <div className="dashboard-curso-progreso-info">
                                             <span>Tu progreso</span>
