@@ -2,32 +2,72 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
 import { obtenerCursosDocente } from "../services/cursoService";
 
+import { useEditor, EditorContent } from "@tiptap/react";
+import { Extension } from "@tiptap/core";
+import StarterKit from "@tiptap/starter-kit";
+
+import { TextStyle } from "@tiptap/extension-text-style";
+import Color from "@tiptap/extension-color";
+import FontFamily from "@tiptap/extension-font-family";
+import TextAlign from "@tiptap/extension-text-align";
+
+import {
+  Table,
+  TableRow,
+  TableHeader,
+  TableCell
+} from "@tiptap/extension-table";
+
+import DOMPurify from "dompurify";
+
 import "../styles/DocenteContenido.css";
+
 
 const API_URL = "https://technova2.onrender.com/api";
 
 const EXTENSIONES_PERMITIDAS = [
-  "pdf",
-  "doc",
-  "docx",
-  "ppt",
-  "pptx",
-  "jpg",
-  "jpeg",
-  "png",
-  "webp"
+  "pdf", "doc", "docx", "ppt", "pptx",
+  "jpg", "jpeg", "png", "webp"
 ];
 
 const TAMANO_MAXIMO = 10 * 1024 * 1024;
+
+// Extensión personalizada para permitir tamaños de fuente.
+const FontSize = Extension.create({
+  name: "fontSize",
+
+  addGlobalAttributes() {
+    return [
+      {
+        types: ["textStyle"],
+        attributes: {
+          fontSize: {
+            default: null,
+            parseHTML: (element) => element.style.fontSize || null,
+            renderHTML: (attributes) => {
+              if (!attributes.fontSize) return {};
+
+              return {
+                style: `font-size: ${attributes.fontSize}`
+              };
+            }
+          }
+        }
+      }
+    ];
+  }
+});
 
 function obtenerTipoVideo(url) {
   try {
     const direccion = new URL(url.trim());
 
-    if (direccion.protocol !== "https:" && direccion.protocol !== "http:") {
+    if (
+      direccion.protocol !== "https:" &&
+      direccion.protocol !== "http:"
+    ) {
       return null;
     }
 
@@ -78,6 +118,342 @@ function obtenerTipoVideo(url) {
   }
 }
 
+/* =========================================================
+   EDITOR ENRIQUECIDO
+========================================================= */
+
+function EditorTexto({ value, onChange }) {
+  const editor = useEditor(
+    {
+      extensions: [
+        StarterKit,
+        TextStyle,
+        Color,
+        FontFamily,
+        FontSize,
+        TextAlign.configure({
+          types: ["heading", "paragraph"]
+        }),
+        Table.configure({
+          resizable: true
+        }),
+        TableRow,
+        TableHeader,
+        TableCell
+      ],
+      content: value || "",
+      onUpdate: ({ editor: editorActual }) => {
+        onChange(editorActual.getHTML());
+      },
+      editorProps: {
+        attributes: {
+          class: "contenido-editor-area",
+          spellcheck: "true"
+        }
+      }
+    },
+    []
+  );
+
+  if (!editor) {
+    return <div className="contenido-editor-cargando">Preparando editor...</div>;
+  }
+
+  function aplicarTamano(tamano) {
+    if (!tamano) {
+      editor.chain().focus().setMark("textStyle", { fontSize: null }).run();
+      return;
+    }
+
+    editor.chain().focus().setMark("textStyle", {
+      fontSize: tamano
+    }).run();
+  }
+
+  function aplicarFuente(fuente) {
+    if (!fuente) return;
+
+    editor.chain().focus().setFontFamily(fuente).run();
+  }
+
+  function insertarTabla() {
+    editor.chain().focus().insertTable({
+      rows: 3,
+      cols: 3,
+      withHeaderRow: true
+    }).run();
+  }
+
+  return (
+    <div className="contenido-editor">
+      <div className="contenido-editor-toolbar">
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Negrita"
+            className={editor.isActive("bold") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleBold().run()}
+          >
+            <strong>B</strong>
+          </button>
+
+          <button
+            type="button"
+            title="Cursiva"
+            className={editor.isActive("italic") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+          >
+            <em>I</em>
+          </button>
+
+          <button
+            type="button"
+            title="Tachado"
+            className={editor.isActive("strike") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleStrike().run()}
+          >
+            <s>S</s>
+          </button>
+
+          <button
+            type="button"
+            title="Código"
+            className={editor.isActive("code") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleCode().run()}
+          >
+            {"</>"}
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <select
+            aria-label="Tipo de letra"
+            defaultValue=""
+            onChange={(e) => aplicarFuente(e.target.value)}
+          >
+            <option value="" disabled>Fuente</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Courier New">Courier New</option>
+          </select>
+
+          <select
+            aria-label="Tamaño de letra"
+            defaultValue="16px"
+            onChange={(e) => aplicarTamano(e.target.value)}
+          >
+            <option value="12px">12</option>
+            <option value="14px">14</option>
+            <option value="16px">16</option>
+            <option value="18px">18</option>
+            <option value="20px">20</option>
+            <option value="24px">24</option>
+            <option value="28px">28</option>
+            <option value="32px">32</option>
+            <option value="36px">36</option>
+          </select>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <label
+            className="contenido-editor-color"
+            title="Color de texto"
+          >
+            <span>A</span>
+            <input
+              type="color"
+              defaultValue="#25233a"
+              onChange={(e) => {
+                editor.chain().focus().setColor(e.target.value).run();
+              }}
+            />
+          </label>
+
+          <button
+            type="button"
+            title="Quitar formato"
+            onClick={() => {
+              editor.chain().focus().unsetAllMarks().clearNodes().run();
+            }}
+          >
+            Tx
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Párrafo"
+            className={editor.isActive("paragraph") ? "activo" : ""}
+            onClick={() => editor.chain().focus().setParagraph().run()}
+          >
+            ¶
+          </button>
+
+          <button
+            type="button"
+            title="Título 1"
+            className={editor.isActive("heading", { level: 1 }) ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+          >
+            H1
+          </button>
+
+          <button
+            type="button"
+            title="Título 2"
+            className={editor.isActive("heading", { level: 2 }) ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+          >
+            H2
+          </button>
+
+          <button
+            type="button"
+            title="Título 3"
+            className={editor.isActive("heading", { level: 3 }) ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+          >
+            H3
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Alinear a la izquierda"
+            onClick={() => editor.chain().focus().setTextAlign("left").run()}
+          >
+            ≡
+          </button>
+
+          <button
+            type="button"
+            title="Centrar"
+            onClick={() => editor.chain().focus().setTextAlign("center").run()}
+          >
+            ☰
+          </button>
+
+          <button
+            type="button"
+            title="Alinear a la derecha"
+            onClick={() => editor.chain().focus().setTextAlign("right").run()}
+          >
+            ≡
+          </button>
+
+          <button
+            type="button"
+            title="Justificar"
+            onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+          >
+            ▤
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Lista con viñetas"
+            className={editor.isActive("bulletList") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleBulletList().run()}
+          >
+            • Lista
+          </button>
+
+          <button
+            type="button"
+            title="Lista numerada"
+            className={editor.isActive("orderedList") ? "activo" : ""}
+            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          >
+            1. Lista
+          </button>
+
+          <button
+            type="button"
+            title="Cita"
+            onClick={() => editor.chain().focus().toggleBlockquote().run()}
+          >
+            ❝
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Insertar tabla"
+            onClick={insertarTabla}
+          >
+            ▦ Tabla
+          </button>
+
+          <button
+            type="button"
+            title="Agregar fila"
+            disabled={!editor.isActive("table")}
+            onClick={() => editor.chain().focus().addRowAfter().run()}
+          >
+            + Fila
+          </button>
+
+          <button
+            type="button"
+            title="Agregar columna"
+            disabled={!editor.isActive("table")}
+            onClick={() => editor.chain().focus().addColumnAfter().run()}
+          >
+            + Columna
+          </button>
+
+          <button
+            type="button"
+            title="Eliminar tabla"
+            disabled={!editor.isActive("table")}
+            onClick={() => editor.chain().focus().deleteTable().run()}
+          >
+            × Tabla
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Deshacer"
+            disabled={!editor.can().undo()}
+            onClick={() => editor.chain().focus().undo().run()}
+          >
+            ↶
+          </button>
+
+          <button
+            type="button"
+            title="Rehacer"
+            disabled={!editor.can().redo()}
+            onClick={() => editor.chain().focus().redo().run()}
+          >
+            ↷
+          </button>
+        </div>
+      </div>
+
+      <EditorContent editor={editor} />
+
+      <div className="contenido-editor-pie">
+        Editor de contenido educativo · Los cambios se guardan al guardar la lección.
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   COMPONENTE PRINCIPAL
+========================================================= */
+
 export default function DocenteContenido() {
   const { cursoId } = useParams();
   const { usuario } = useAuth();
@@ -94,6 +470,7 @@ export default function DocenteContenido() {
 
   const [tipoFormulario, setTipoFormulario] = useState("");
   const [moduloSeleccionado, setModuloSeleccionado] = useState(null);
+  const [contenidoEditando, setContenidoEditando] = useState(null);
   const [archivosSeleccionados, setArchivosSeleccionados] = useState([]);
 
   const [formulario, setFormulario] = useState({
@@ -198,17 +575,25 @@ export default function DocenteContenido() {
     0
   );
 
-  function abrirFormularioModulo() {
-    setTipoFormulario("MODULO");
-    setModuloSeleccionado(null);
-    setArchivosSeleccionados([]);
-
-    setFormulario({
+  function formularioInicial() {
+    return {
       titulo: "",
       descripcion: "",
       textoContenido: "",
       videoTitulo: "",
       videoURL: "",
+      orden: 1
+    };
+  }
+
+  function abrirFormularioModulo() {
+    setTipoFormulario("MODULO");
+    setModuloSeleccionado(null);
+    setContenidoEditando(null);
+    setArchivosSeleccionados([]);
+
+    setFormulario({
+      ...formularioInicial(),
       orden: modulos.length + 1
     });
 
@@ -219,14 +604,11 @@ export default function DocenteContenido() {
   function abrirFormularioLeccion(modulo) {
     setTipoFormulario("LECCION");
     setModuloSeleccionado(modulo);
+    setContenidoEditando(null);
     setArchivosSeleccionados([]);
 
     setFormulario({
-      titulo: "",
-      descripcion: "",
-      textoContenido: "",
-      videoTitulo: "",
-      videoURL: "",
+      ...formularioInicial(),
       orden: modulo.lecciones.length + 1
     });
 
@@ -234,20 +616,36 @@ export default function DocenteContenido() {
     setMensaje("");
   }
 
-  function cerrarFormulario() {
-    setTipoFormulario("");
-    setModuloSeleccionado(null);
+  function abrirEdicionLeccion(leccion, modulo) {
+    setTipoFormulario("EDITAR_LECCION");
+    setModuloSeleccionado(modulo);
+    setContenidoEditando(leccion);
     setArchivosSeleccionados([]);
 
     setFormulario({
-      titulo: "",
-      descripcion: "",
-      textoContenido: "",
+      titulo: leccion.Titulo || "",
+      descripcion: leccion.Descripcion || "",
+      textoContenido: leccion.TextoContenido || "",
       videoTitulo: "",
       videoURL: "",
-      orden: 1
+      orden: leccion.Orden || 1
     });
 
+    setError("");
+    setMensaje("");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  function cerrarFormulario() {
+    setTipoFormulario("");
+    setModuloSeleccionado(null);
+    setContenidoEditando(null);
+    setArchivosSeleccionados([]);
+    setFormulario(formularioInicial());
     setError("");
   }
 
@@ -257,6 +655,13 @@ export default function DocenteContenido() {
     setFormulario((anterior) => ({
       ...anterior,
       [name]: value
+    }));
+  }
+
+  function manejarCambioTexto(valor) {
+    setFormulario((anterior) => ({
+      ...anterior,
+      textoContenido: valor
     }));
   }
 
@@ -365,12 +770,28 @@ export default function DocenteContenido() {
   async function manejarEnvio(e) {
     e.preventDefault();
 
-    if (tipoFormulario === "LECCION") {
-      const tieneTexto = formulario.textoContenido.trim().length > 0;
+    const esLeccion =
+      tipoFormulario === "LECCION" ||
+      tipoFormulario === "EDITAR_LECCION";
+
+    if (esLeccion) {
+      const textoLimpio = DOMPurify.sanitize(
+        formulario.textoContenido || ""
+      );
+
+      const tieneTexto = textoLimpio
+        .replace(/<[^>]*>/g, "")
+        .trim().length > 0;
+
       const tieneArchivos = archivosSeleccionados.length > 0;
       const tieneVideo = formulario.videoURL.trim().length > 0;
 
-      if (!tieneTexto && !tieneArchivos && !tieneVideo) {
+      if (
+        !tieneTexto &&
+        !tieneArchivos &&
+        !tieneVideo &&
+        tipoFormulario !== "EDITAR_LECCION"
+      ) {
         setError(
           "Agrega texto educativo, un archivo o un video para la lección."
         );
@@ -398,48 +819,53 @@ export default function DocenteContenido() {
       setMensaje("");
 
       const datos = {
-        tipoContenido: tipoFormulario,
+        tipoContenido: esLeccion ? "LECCION" : "MODULO",
         titulo: formulario.titulo.trim(),
         descripcion: formulario.descripcion.trim(),
         orden: Number(formulario.orden)
       };
 
-      if (tipoFormulario === "LECCION") {
+      if (esLeccion) {
         datos.contenidoPadreID = moduloSeleccionado.ContenidoID;
-        datos.textoContenido = formulario.textoContenido.trim();
+        datos.textoContenido = formulario.textoContenido;
       }
 
-      const response = await fetch(
-        `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(datos)
-        }
-      );
+      const esEdicion = tipoFormulario === "EDITAR_LECCION";
+
+      const url = esEdicion
+        ? `${API_URL}/cursos/${cursoId}/contenidos/${contenidoEditando.ContenidoID}/docente/${usuario.UsuarioID}`
+        : `${API_URL}/cursos/${cursoId}/contenidos/docente/${usuario.UsuarioID}`;
+
+      const response = await fetch(url, {
+        method: esEdicion ? "PUT" : "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(datos)
+      });
 
       const resultado = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          resultado.message || "No se pudo registrar el contenido."
+          resultado.message || "No se pudo guardar el contenido."
         );
       }
 
-      if (tipoFormulario === "MODULO") {
+      if (!esLeccion) {
         cerrarFormulario();
         await cargarDatos();
         setMensaje("Módulo creado correctamente.");
         return;
       }
 
-      const leccionId = resultado.contenido?.ContenidoID;
+      const leccionId = esEdicion
+        ? contenidoEditando.ContenidoID
+        : resultado.contenido?.ContenidoID;
 
       if (!leccionId) {
         throw new Error(
-          "La lección se creó, pero no se recibió su identificador."
+          "La lección se guardó, pero no se recibió su identificador."
         );
       }
 
@@ -480,10 +906,14 @@ export default function DocenteContenido() {
 
       if (erroresMaterial.length > 0) {
         setError(
-          `La lección se creó correctamente, pero hubo problemas con el material: ${erroresMaterial.join(" ")}`
+          `La lección se guardó, pero hubo problemas con el material: ${erroresMaterial.join(" ")}`
         );
       } else {
-        setMensaje("Lección y material educativo registrados correctamente.");
+        setMensaje(
+          esEdicion
+            ? "Lección actualizada correctamente."
+            : "Lección y material educativo registrados correctamente."
+        );
       }
     } catch (err) {
       setError(err.message);
@@ -578,6 +1008,8 @@ export default function DocenteContenido() {
       </main>
     );
   }
+
+  const esFormularioEdicion = tipoFormulario === "EDITAR_LECCION";
 
   return (
     <main className="contenido-page">
@@ -732,18 +1164,22 @@ export default function DocenteContenido() {
                 <span>
                   {tipoFormulario === "MODULO"
                     ? "NUEVA UNIDAD"
-                    : "NUEVA LECCIÓN"}
+                    : esFormularioEdicion
+                      ? "EDITAR CONTENIDO"
+                      : "NUEVA LECCIÓN"}
                 </span>
 
                 <h3>
                   {tipoFormulario === "MODULO"
                     ? "Crear módulo"
-                    : "Agregar lección"}
+                    : esFormularioEdicion
+                      ? "Editar lección"
+                      : "Agregar lección"}
                 </h3>
 
-                {tipoFormulario === "LECCION" && (
+                {tipoFormulario !== "MODULO" && (
                   <p>
-                    Se agregará dentro de: {moduloSeleccionado?.Titulo}
+                    Se encuentra dentro de: {moduloSeleccionado?.Titulo}
                   </p>
                 )}
               </div>
@@ -789,19 +1225,22 @@ export default function DocenteContenido() {
                 />
               </label>
 
-              {tipoFormulario === "LECCION" && (
+              {tipoFormulario !== "MODULO" && (
                 <>
-                  <label className="contenido-campo contenido-campo-completo">
+                  <div className="contenido-campo contenido-campo-completo">
                     <span>Material educativo</span>
 
-                    <textarea
-                      name="textoContenido"
+                    <p className="contenido-editor-ayuda">
+                      Utiliza las herramientas para diseñar una lección con
+                      formato, títulos, colores, listas y tablas.
+                    </p>
+
+                    <EditorTexto
+                      key={contenidoEditando?.ContenidoID || "nueva-leccion"}
                       value={formulario.textoContenido}
-                      onChange={manejarCambio}
-                      placeholder="Escribe aquí el contenido que aprenderán tus estudiantes..."
-                      rows={7}
+                      onChange={manejarCambioTexto}
                     />
-                  </label>
+                  </div>
 
                   <div className="contenido-campo contenido-campo-completo">
                     <span>Archivos adjuntos</span>
@@ -816,7 +1255,6 @@ export default function DocenteContenido() {
                       />
 
                       <span className="contenido-subida-icono">＋</span>
-
                       <strong>Seleccionar archivos</strong>
 
                       <small>
@@ -887,7 +1325,7 @@ export default function DocenteContenido() {
                     </label>
 
                     <small>
-                      Puedes utilizar videos públicos o no listados de YouTube y videos de Vimeo.
+                      Puedes utilizar videos públicos o no listados de YouTube y Vimeo.
                     </small>
                   </div>
                 </>
@@ -915,7 +1353,9 @@ export default function DocenteContenido() {
               >
                 {guardando
                   ? "Guardando y subiendo materiales..."
-                  : "Guardar contenido"}
+                  : esFormularioEdicion
+                    ? "Guardar cambios"
+                    : "Guardar contenido"}
               </button>
 
               <button
@@ -1027,9 +1467,14 @@ export default function DocenteContenido() {
                               <span className="contenido-detalles-flecha">⌄</span>
                             </summary>
 
-                            <div className="contenido-texto">
-                              {leccion.TextoContenido}
-                            </div>
+                            <div
+                              className="contenido-texto"
+                              dangerouslySetInnerHTML={{
+                                __html: DOMPurify.sanitize(
+                                  leccion.TextoContenido
+                                )
+                              }}
+                            />
                           </details>
                         )}
 
@@ -1111,16 +1556,26 @@ export default function DocenteContenido() {
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        className="contenido-desactivar-leccion"
-                        disabled={desactivando === leccion.ContenidoID}
-                        onClick={() => desactivarContenido(leccion)}
-                      >
-                        {desactivando === leccion.ContenidoID
-                          ? "..."
-                          : "Desactivar"}
-                      </button>
+                      <div className="contenido-acciones-leccion">
+                        <button
+                          type="button"
+                          className="contenido-editar-leccion"
+                          onClick={() => abrirEdicionLeccion(leccion, modulo)}
+                        >
+                          Editar
+                        </button>
+
+                        <button
+                          type="button"
+                          className="contenido-desactivar-leccion"
+                          disabled={desactivando === leccion.ContenidoID}
+                          onClick={() => desactivarContenido(leccion)}
+                        >
+                          {desactivando === leccion.ContenidoID
+                            ? "..."
+                            : "Desactivar"}
+                        </button>
+                      </div>
                     </div>
                   ))}
 
