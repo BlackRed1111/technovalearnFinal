@@ -1193,3 +1193,86 @@
         transition-duration: .01ms !important;
     }
 }
+/* =====================================================
+   TEMA ATARDECER PASTEL
+   Pegar AL FINAL de Login.css
+===================================================== */
+.auth-page {
+    --auth-purple: #48398f;
+    --auth-text: #24213f;
+    --indigo: #443d75;
+    --noche: #2f2a52;
+    --menta: #a8e0d0;
+    --durazno: #f6c6a8;
+}
+.auth-fondo { background: radial-gradient(circle at 10% 15%, #c5bbee, transparent 40%), radial-gradient(circle at 92% 85%, #b9e3d8, transparent 42%), #dcd8ec; }
+
+/* Barra superior y pie */
+.auth-header, .auth-footer { background: var(--noche); border-color: var(--noche); color: #e3e0f6; }
+.auth-logo, .auth-logo strong { color: #fff; }
+.auth-logo strong, .auth-footer span { color: var(--menta); }
+.auth-logo-icon { background: var(--menta); color: #12352d; }
+.auth-volver, .auth-volver span { color: #fff; }
+.auth-volver { background: transparent; border-color: #7d76ab; border-radius: 30px; }
+.auth-volver:hover { color: #fff; background: var(--indigo); border-color: var(--menta); }
+
+/* Tarjeta */
+.auth-main { padding: 28px 2.5%; }
+.auth-card { max-width: 1320px; border: 0; border-radius: 30px; background: #f5f3fb; box-shadow: 0 30px 70px rgba(35, 28, 75, .24); }
+.auth-formulario { background: #f5f3fb; }
+.formulario-contenido { max-width: 470px; }
+
+/* Presentación */
+.auth-presentacion { background: radial-gradient(circle at 90% 8%, rgba(246, 198, 168, .3), transparent 40%), radial-gradient(circle at 10% 100%, rgba(168, 224, 208, .25), transparent 45%), var(--indigo); }
+.presentacion-etiqueta { background: var(--durazno); border: 0; color: #47230f; }
+.presentacion-contenido h1 { max-width: 560px; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.2; letter-spacing: 0; }
+.presentacion-contenido h1 span { color: var(--menta); }
+.presentacion-descripcion { max-width: 520px; font-size: 15px; color: #e3e0f6; }
+.presentacion-imagen { height: 250px; border: 6px solid rgba(255, 255, 255, .2); border-radius: 110px 18px 18px 18px; }
+.presentacion-beneficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.presentacion-beneficios li { flex-direction: column; align-items: flex-start; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .1); font-size: 12px; }
+.presentacion-beneficios li span { background: var(--menta); color: #12352d; }
+
+/* Textos legibles */
+.formulario-mini-etiqueta, .auth-mostrar-password, .auth-cambio a { color: var(--auth-purple); }
+.formulario-mini-etiqueta { font-size: 11px; }
+.formulario-encabezado h2 { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 34px; letter-spacing: 0; }
+.formulario-encabezado p, .formulario-introduccion p, .auth-cambio, .auth-separador p, .auth-seguridad p { color: #57537a; font-size: 12px; }
+.auth-campo label, .auth-input-contenedor input, .auth-tab { font-size: 13px; }
+.auth-input-icono { color: var(--auth-purple); }
+
+/* Pestañas, campos y botones */
+.auth-tabs { border: 0; border-radius: 30px; background: #dfdbf0; }
+.auth-tab { border-radius: 30px; color: #474368; }
+.auth-tab.activa { background: var(--indigo); color: #fff; }
+.auth-input-contenedor { height: 50px; background: #fff; border-color: #c2bcdf; border-radius: 14px; }
+.auth-input-contenedor:focus-within { border-color: var(--auth-purple); box-shadow: 0 0 0 4px rgba(168, 224, 208, .8); }
+.auth-input-contenedor input::placeholder { color: #76718f; }
+.auth-submit { background: var(--indigo); border-radius: 30px; font-size: 14px; }
+.auth-microsoft { border-radius: 30px; border-color: #c2bcdf; }
+.auth-microsoft .boton-spinner { border-color: #c2bcdf; border-top-color: var(--indigo); }
+.auth-seguridad { background: #e2f3ee; border: 0; }
+.auth-page a:focus-visible, .auth-page button:focus-visible { outline: 3px solid #8a74e8; outline-offset: 2px; }
+
+/* Pingüino con bufanda menta */
+.pinguino-svg path[fill="url(#penguinScarf)"], .pinguino-svg path[fill="#7c3aed"] { fill: #5cc4aa; }
+.pinguino-mensaje { background: var(--durazno); color: #47230f; border: 0; }
+.pinguino-mensaje span { color: #6b3b20; }
+
+/* Pantalla de carga */
+.auth-cargando { background: #dcd8ec; color: #2f2a52; }
+
+/* Escritorio: formulario a la izquierda */
+@media (min-width: 761px) {
+    .auth-card { grid-template-columns: .95fr 1.05fr; }
+    .auth-formulario { order: -1; }
+    .auth-presentacion { margin: 14px; border-radius: 22px; }
+    /* En registro, las dos contraseñas van lado a lado */
+    .auth-form:has(#confirmarPassword) { display: grid; grid-template-columns: 1fr 1fr; }
+    .auth-form:has(#confirmarPassword) > * { grid-column: 1 / -1; min-width: 0; }
+    .auth-form:has(#confirmarPassword) > :nth-child(3) { grid-column: 1; }
+    .auth-form:has(#confirmarPassword) > :nth-child(4) { grid-column: 2; }
+}
+@media (max-width: 1050px) {
+    .presentacion-beneficios { grid-template-columns: 1fr; }
+}
