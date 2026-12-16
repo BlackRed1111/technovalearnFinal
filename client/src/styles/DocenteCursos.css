@@ -955,3 +955,48 @@
     padding: 12px;
   }
 }
+
+/* =========================================================
+   DESCRIPCIÓN ENRIQUECIDA EN LAS TARJETAS DEL DOCENTE
+========================================================= */
+
+.dc-card-descripcion {
+  display: -webkit-box;
+  min-height: 62px;
+  overflow: hidden;
+  color: #9990a9;
+  font-size: 12px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.dc-card-descripcion p {
+  margin: 0 0 5px;
+  color: inherit;
+}
+
+.dc-card-descripcion strong {
+  font-weight: 800;
+}
+
+.dc-card-descripcion em {
+  font-style: italic;
+}
+
+.dc-card-descripcion ul,
+.dc-card-descripcion ol {
+  padding-left: 20px;
+}
+
+.dc-card-descripcion table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dc-card-descripcion th,
+.dc-card-descripcion td {
+  padding: 4px;
+  border: 1px solid #66527f;
+}

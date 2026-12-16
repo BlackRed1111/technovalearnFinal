@@ -417,15 +417,16 @@ function EditorTexto({ value, onChange }) {
   );
 }
 
-function obtenerTextoPlano(html) {
+/* =========================================================
+   SANITIZAR HTML SIN PERDER LOS FORMATOS
+========================================================= */
+
+function sanitizarDescripcion(html) {
   if (!html) return "";
 
   return DOMPurify.sanitize(String(html), {
-    ALLOWED_TAGS: [],
-    ALLOWED_ATTR: []
-  })
-    .replace(/\s+/g, " ")
-    .trim();
+    USE_PROFILES: { html: true }
+  });
 }
 
 export default function DocenteCursos() {
@@ -827,10 +828,17 @@ export default function DocenteCursos() {
 
                   <h3>{curso.Nombre}</h3>
 
-                  <p>
-                    {obtenerTextoPlano(curso.Descripcion) ||
-                      "Sin descripción disponible."}
-                  </p>
+                  <div className="dc-card-descripcion">
+                    {curso.Descripcion ? (
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: sanitizarDescripcion(curso.Descripcion)
+                        }}
+                      />
+                    ) : (
+                      "Sin descripción disponible."
+                    )}
+                  </div>
 
                   <div className="dc-card-datos">
                     <span>Estado</span>
