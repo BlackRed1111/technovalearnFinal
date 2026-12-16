@@ -9,6 +9,23 @@ import {
   actualizarCurso
 } from "../services/cursoService";
 
+import { useEditor, EditorContent } from "@tiptap/react";
+import { Extension } from "@tiptap/core";
+import StarterKit from "@tiptap/starter-kit";
+import { TextStyle } from "@tiptap/extension-text-style";
+import Color from "@tiptap/extension-color";
+import FontFamily from "@tiptap/extension-font-family";
+import TextAlign from "@tiptap/extension-text-align";
+import {
+  Table,
+  TableRow,
+  TableHeader,
+  TableCell
+} from "@tiptap/extension-table";
+
+import DOMPurify from "dompurify";
+
+import "../styles/DocenteContenido.css";
 import "../styles/DocenteCursos.css";
 
 const API_URL = "https://technova2.onrender.com/api";
@@ -20,6 +37,396 @@ const formularioInicial = {
   imagenURL: "",
   acceso: "PUBLICO"
 };
+
+const FontSize = Extension.create({
+  name: "fontSize",
+
+  addGlobalAttributes() {
+    return [
+      {
+        types: ["textStyle"],
+        attributes: {
+          fontSize: {
+            default: null,
+
+            parseHTML: element =>
+              element.style.fontSize || null,
+
+            renderHTML: attributes => {
+              if (!attributes.fontSize) return {};
+
+              return {
+                style: `font-size: ${attributes.fontSize}`
+              };
+            }
+          }
+        }
+      }
+    ];
+  }
+});
+
+function EditorTexto({ value, onChange }) {
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      TextStyle,
+      Color,
+      FontFamily,
+      FontSize,
+      TextAlign.configure({
+        types: ["heading", "paragraph"]
+      }),
+      Table.configure({
+        resizable: true
+      }),
+      TableRow,
+      TableHeader,
+      TableCell
+    ],
+
+    content: value || "",
+
+    onUpdate: ({ editor: editorActual }) => {
+      onChange(editorActual.getHTML());
+    },
+
+    editorProps: {
+      attributes: {
+        class: "contenido-editor-area",
+        spellcheck: "true"
+      }
+    }
+  });
+
+  if (!editor) {
+    return (
+      <div className="contenido-editor-cargando">
+        Cargando editor...
+      </div>
+    );
+  }
+
+  function ejecutar(comando) {
+    comando();
+  }
+
+  return (
+    <div className="contenido-editor dc-descripcion-editor">
+
+      <div className="contenido-editor-toolbar">
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Negrita"
+            className={editor.isActive("bold") ? "activo" : ""}
+            onClick={() =>
+              ejecutar(() => editor.chain().focus().toggleBold().run())
+            }
+          >
+            <strong>B</strong>
+          </button>
+
+          <button
+            type="button"
+            title="Cursiva"
+            className={editor.isActive("italic") ? "activo" : ""}
+            onClick={() =>
+              ejecutar(() => editor.chain().focus().toggleItalic().run())
+            }
+          >
+            <em>I</em>
+          </button>
+
+          <button
+            type="button"
+            title="Tachado"
+            className={editor.isActive("strike") ? "activo" : ""}
+            onClick={() =>
+              ejecutar(() => editor.chain().focus().toggleStrike().run())
+            }
+          >
+            <s>S</s>
+          </button>
+
+          <button
+            type="button"
+            title="Código"
+            className={editor.isActive("code") ? "activo" : ""}
+            onClick={() =>
+              ejecutar(() => editor.chain().focus().toggleCode().run())
+            }
+          >
+            {"</>"}
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <select
+            title="Tipo de fuente"
+            defaultValue="Arial"
+            onChange={e =>
+              editor.chain().focus().setFontFamily(e.target.value).run()
+            }
+          >
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Courier New">Courier New</option>
+          </select>
+
+          <select
+            title="Tamaño de fuente"
+            defaultValue="16px"
+            onChange={e =>
+              editor.chain()
+                .focus()
+                .setMark("textStyle", { fontSize: e.target.value })
+                .run()
+            }
+          >
+            <option value="12px">12 px</option>
+            <option value="14px">14 px</option>
+            <option value="16px">16 px</option>
+            <option value="18px">18 px</option>
+            <option value="20px">20 px</option>
+            <option value="24px">24 px</option>
+            <option value="28px">28 px</option>
+            <option value="32px">32 px</option>
+            <option value="36px">36 px</option>
+          </select>
+
+          <label
+            className="contenido-editor-color"
+            title="Color del texto"
+          >
+            <span>A</span>
+            <input
+              type="color"
+              defaultValue="#ffffff"
+              onChange={e =>
+                editor.chain().focus().setColor(e.target.value).run()
+              }
+            />
+          </label>
+
+          <button
+            type="button"
+            title="Quitar formato"
+            onClick={() =>
+              editor.chain().focus().unsetAllMarks().clearNodes().run()
+            }
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <select
+            title="Formato de párrafo"
+            defaultValue="paragraph"
+            onChange={e => {
+              if (e.target.value === "paragraph") {
+                editor.chain().focus().setParagraph().run();
+              }
+
+              if (e.target.value === "h1") {
+                editor.chain().focus().toggleHeading({ level: 1 }).run();
+              }
+
+              if (e.target.value === "h2") {
+                editor.chain().focus().toggleHeading({ level: 2 }).run();
+              }
+
+              if (e.target.value === "h3") {
+                editor.chain().focus().toggleHeading({ level: 3 }).run();
+              }
+
+              e.target.value = "paragraph";
+            }}
+          >
+            <option value="paragraph">Párrafo</option>
+            <option value="h1">Título 1</option>
+            <option value="h2">Título 2</option>
+            <option value="h3">Título 3</option>
+          </select>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Alinear a la izquierda"
+            onClick={() =>
+              editor.chain().focus().setTextAlign("left").run()
+            }
+          >
+            ≡
+          </button>
+
+          <button
+            type="button"
+            title="Centrar"
+            onClick={() =>
+              editor.chain().focus().setTextAlign("center").run()
+            }
+          >
+            ≡
+          </button>
+
+          <button
+            type="button"
+            title="Alinear a la derecha"
+            onClick={() =>
+              editor.chain().focus().setTextAlign("right").run()
+            }
+          >
+            ≡
+          </button>
+
+          <button
+            type="button"
+            title="Justificar"
+            onClick={() =>
+              editor.chain().focus().setTextAlign("justify").run()
+            }
+          >
+            ☰
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Lista con viñetas"
+            className={editor.isActive("bulletList") ? "activo" : ""}
+            onClick={() =>
+              editor.chain().focus().toggleBulletList().run()
+            }
+          >
+            • Lista
+          </button>
+
+          <button
+            type="button"
+            title="Lista numerada"
+            className={editor.isActive("orderedList") ? "activo" : ""}
+            onClick={() =>
+              editor.chain().focus().toggleOrderedList().run()
+            }
+          >
+            1. Lista
+          </button>
+
+          <button
+            type="button"
+            title="Cita"
+            className={editor.isActive("blockquote") ? "activo" : ""}
+            onClick={() =>
+              editor.chain().focus().toggleBlockquote().run()
+            }
+          >
+            ❝ Cita
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Insertar tabla"
+            onClick={() =>
+              editor.chain()
+                .focus()
+                .insertTable({
+                  rows: 3,
+                  cols: 3,
+                  withHeaderRow: true
+                })
+                .run()
+            }
+          >
+            Insertar tabla
+          </button>
+
+          <button
+            type="button"
+            title="Agregar fila"
+            onClick={() =>
+              editor.chain().focus().addRowAfter().run()
+            }
+          >
+            + Fila
+          </button>
+
+          <button
+            type="button"
+            title="Agregar columna"
+            onClick={() =>
+              editor.chain().focus().addColumnAfter().run()
+            }
+          >
+            + Columna
+          </button>
+
+          <button
+            type="button"
+            title="Eliminar tabla"
+            onClick={() =>
+              editor.chain().focus().deleteTable().run()
+            }
+          >
+            Eliminar tabla
+          </button>
+        </div>
+
+        <div className="contenido-editor-grupo">
+          <button
+            type="button"
+            title="Deshacer"
+            disabled={!editor.can().undo()}
+            onClick={() =>
+              editor.chain().focus().undo().run()
+            }
+          >
+            ↶
+          </button>
+
+          <button
+            type="button"
+            title="Rehacer"
+            disabled={!editor.can().redo()}
+            onClick={() =>
+              editor.chain().focus().redo().run()
+            }
+          >
+            ↷
+          </button>
+        </div>
+
+      </div>
+
+      <EditorContent editor={editor} />
+
+      <div className="contenido-editor-pie">
+        Puedes combinar texto, títulos, colores, listas y tablas en tu descripción.
+      </div>
+
+    </div>
+  );
+}
+
+function obtenerTextoPlano(html) {
+  if (!html) return "";
+
+  return DOMPurify.sanitize(String(html), {
+    ALLOWED_TAGS: [],
+    ALLOWED_ATTR: []
+  })
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 export default function DocenteCursos() {
   const { usuario } = useAuth();
@@ -63,9 +470,16 @@ export default function DocenteCursos() {
   function manejarCambio(e) {
     const { name, value } = e.target;
 
-    setFormulario((anterior) => ({
+    setFormulario(anterior => ({
       ...anterior,
       [name]: value
+    }));
+  }
+
+  function manejarCambioDescripcion(valor) {
+    setFormulario(anterior => ({
+      ...anterior,
+      descripcion: valor
     }));
   }
 
@@ -116,7 +530,9 @@ export default function DocenteCursos() {
       const datos = {
         ...formulario,
         nombre: formulario.nombre.trim(),
-        descripcion: formulario.descripcion.trim(),
+        descripcion: DOMPurify.sanitize(
+          formulario.descripcion || ""
+        ).trim(),
         categoria: formulario.categoria.trim(),
         imagenURL: formulario.imagenURL.trim() || null
       };
@@ -176,11 +592,11 @@ export default function DocenteCursos() {
       setMensaje("");
 
       const response = await fetch(
-  `${API_URL}/cursos/${curso.CursoID}/docente/${usuario.UsuarioID}/estado?estado=${nuevoEstado}`,
-  {
-    method: "PATCH"
-  }
-);
+        `${API_URL}/cursos/${curso.CursoID}/docente/${usuario.UsuarioID}/estado?estado=${nuevoEstado}`,
+        {
+          method: "PATCH"
+        }
+      );
 
       const texto = await response.text();
 
@@ -284,16 +700,17 @@ export default function DocenteCursos() {
               />
             </label>
 
-            <label>
-              Descripción
+            <div className="dc-descripcion-campo">
+              <label>
+                Descripción
+              </label>
 
-              <textarea
-                name="descripcion"
+              <EditorTexto
+                key={cursoEditando ?? "nuevo-curso"}
                 value={formulario.descripcion}
-                onChange={manejarCambio}
-                placeholder="Describe el contenido del curso..."
+                onChange={manejarCambioDescripcion}
               />
-            </label>
+            </div>
 
             <label>
               Categoría
@@ -384,7 +801,7 @@ export default function DocenteCursos() {
 
           <div className="dc-grid">
 
-            {cursos.map((curso) => (
+            {cursos.map(curso => (
 
               <article
                 className="dc-card"
@@ -411,7 +828,7 @@ export default function DocenteCursos() {
                   <h3>{curso.Nombre}</h3>
 
                   <p>
-                    {curso.Descripcion ||
+                    {obtenerTextoPlano(curso.Descripcion) ||
                       "Sin descripción disponible."}
                   </p>
 

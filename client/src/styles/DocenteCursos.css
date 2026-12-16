@@ -672,3 +672,100 @@
     animation: none;
   }
 }
+
+
+/* =========================================================
+   EDITOR ENRIQUECIDO - DESCRIPCIÓN DEL CURSO
+========================================================= */
+
+.dc-descripcion-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dc-descripcion-campo > label {
+  color: #d6cfea;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.dc-descripcion-editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.dc-descripcion-editor .contenido-editor-toolbar {
+  flex-wrap: wrap;
+}
+
+.dc-descripcion-editor .contenido-editor-area {
+  min-height: 190px;
+  padding: 16px;
+  outline: none;
+  color: #f4efff;
+  line-height: 1.7;
+}
+
+.dc-descripcion-editor .contenido-editor-area p {
+  margin: 0 0 12px;
+}
+
+.dc-descripcion-editor .contenido-editor-area h1,
+.dc-descripcion-editor .contenido-editor-area h2,
+.dc-descripcion-editor .contenido-editor-area h3 {
+  color: #ffffff;
+  margin: 16px 0 10px;
+}
+
+.dc-descripcion-editor .contenido-editor-area table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.dc-descripcion-editor .contenido-editor-area th,
+.dc-descripcion-editor .contenido-editor-area td {
+  min-width: 75px;
+  padding: 9px;
+  border: 1px solid #66527f;
+}
+
+.dc-descripcion-editor .contenido-editor-area th {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.dc-descripcion-editor .contenido-editor-area ul,
+.dc-descripcion-editor .contenido-editor-area ol {
+  padding-left: 25px;
+}
+
+.dc-descripcion-editor .contenido-editor-area blockquote {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 3px solid #a78bfa;
+  color: #c9b9e8;
+}
+
+.dc-descripcion-editor .contenido-editor-grupo button.activo {
+  border-color: #a78bfa;
+  background: rgba(139, 92, 246, 0.25);
+  color: #ffffff;
+}
+
+.dc-descripcion-editor .contenido-editor-grupo button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .dc-descripcion-editor .contenido-editor-toolbar {
+    gap: 7px;
+  }
+
+  .dc-descripcion-editor .contenido-editor-area {
+    min-height: 160px;
+    padding: 12px;
+  }
+}

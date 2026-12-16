@@ -1454,3 +1454,90 @@
     font-size: 36px;
   }
 }
+
+
+/* =========================================================
+   CONTENIDO ENRIQUECIDO - TABLAS Y FORMATO HTML
+========================================================= */
+
+.aprendizaje-texto-contenido,
+.aprendizaje-descripcion-rich {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.aprendizaje-texto-contenido table,
+.aprendizaje-descripcion-rich table {
+  width: 100%;
+  max-width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: auto;
+  color: #eee8fa;
+  background: #191526;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+}
+
+.aprendizaje-texto-contenido th,
+.aprendizaje-texto-contenido td,
+.aprendizaje-descripcion-rich th,
+.aprendizaje-descripcion-rich td {
+  min-width: 75px;
+  padding: 12px 15px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.aprendizaje-texto-contenido th,
+.aprendizaje-descripcion-rich th {
+  background: rgba(139, 92, 246, 0.2);
+  color: #d8c8ff;
+  font-weight: 800;
+}
+
+.aprendizaje-texto-contenido tr:nth-child(even) td,
+.aprendizaje-descripcion-rich tr:nth-child(even) td {
+  background: rgba(139, 92, 246, 0.045);
+}
+
+.aprendizaje-texto-contenido p,
+.aprendizaje-descripcion-rich p {
+  margin: 0 0 12px;
+}
+
+.aprendizaje-texto-contenido ul,
+.aprendizaje-texto-contenido ol,
+.aprendizaje-descripcion-rich ul,
+.aprendizaje-descripcion-rich ol {
+  padding-left: 25px;
+  margin: 12px 0;
+}
+
+.aprendizaje-texto-contenido blockquote,
+.aprendizaje-descripcion-rich blockquote {
+  margin: 16px 0;
+  padding: 12px 17px;
+  border-left: 3px solid #a78bfa;
+  background: rgba(139, 92, 246, 0.08);
+}
+
+@media (max-width: 600px) {
+  .aprendizaje-texto-contenido table,
+  .aprendizaje-descripcion-rich table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .aprendizaje-texto-contenido th,
+  .aprendizaje-texto-contenido td,
+  .aprendizaje-descripcion-rich th,
+  .aprendizaje-descripcion-rich td {
+    min-width: 100px;
+    padding: 9px;
+  }
+}
