@@ -210,3 +210,44 @@
 @media (max-width: 600px) {
     .inicio-steps { grid-template-columns: 1fr; }
 }
+
+/* ===== Pastel profundo y diseño compacto ===== */
+.inicio-publico { --navy: #cbc4ea; --ink: #1f1c38; --muted: #433f63; --mist: #dedaf0; --blue: #43348f; --line: #bcb5de; }
+.inicio-header, .inicio-footer { background: #2b2750; color: #e4e1f5; border-color: #2b2750; }
+.inicio-header .inicio-logo strong, .inicio-footer .inicio-logo strong { color: #b5e8da; }
+.inicio-header .inicio-btn-ghost { background: transparent; color: #fff; border-color: #7d76ab; }
+.inicio-publico .inicio-header .inicio-btn-ghost:hover { background: #423c73; }
+.inicio-publico .inicio-header .inicio-btn-primary { background: #b5e8da; color: #14352d; }
+.inicio-footer .inicio-logo, .inicio-footer h4 { color: #fff; }
+.inicio-publico .inicio-footer a:hover { color: #b5e8da; }
+.inicio-publico a:focus-visible, .inicio-faq summary:focus-visible { outline: 3px solid #8a74e8; }
+.inicio-hero { padding: 44px 0 76px; background: linear-gradient(120deg, #cfc6f0, #c3d9f2 55%, #c2e6dc); }
+.inicio-stats { margin-top: -38px; padding: 16px; }
+.inicio-stats, .inicio-card, .inicio-panel, .inicio-steps li, .inicio-message { background: #f3f1fb; border-color: var(--line); }
+.inicio-note { background: #e3dff5; }
+.inicio-section { padding: 48px 0; }
+.inicio-section-alt { background: #cfd5ee; }
+.inicio-heading { margin-bottom: 22px; }
+.inicio-grid { gap: 16px; }
+.inicio-grid:has(.inicio-course) { display: flex; flex-wrap: wrap; justify-content: center; }
+.inicio-course { flex: 0 1 370px; }
+.inicio-benefit { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: start; padding: 20px; }
+.inicio-benefit > span { grid-row: span 2; margin: 0; background: #bfe5da; color: #135445; }
+.inicio-benefit h3 { margin-bottom: 4px; }
+.inicio-code { background: #cbc4ea; box-shadow: 12px 12px 0 #b5ddd2; }
+.inicio-code em { color: #0f5445; }
+.inicio-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.inicio-roles article { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border-radius: 16px; background: #cfc6f0; }
+.inicio-roles article:nth-child(2) { background: #c3d9f2; }
+.inicio-roles article:nth-child(3) { background: #c2e6dc; }
+.inicio-roles ul { padding-left: 18px; margin: 0 0 16px; }
+.inicio-roles .inicio-btn { margin-top: auto; }
+.inicio-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.inicio-faq details { padding: 15px 18px; border-radius: 12px; background: #f3f1fb; border: 1px solid var(--line); }
+.inicio-faq summary { cursor: pointer; font-weight: 600; }
+.inicio-publico .inicio-faq p { margin: 10px 0 0; color: var(--muted); }
+.inicio-cta { margin-block: 44px; padding: 38px 24px; background: linear-gradient(120deg, #bdb1ea, #b3cfee 55%, #b0dfd2); }
+.inicio-footer { padding-top: 36px; }
+@media (max-width: 800px) {
+    .inicio-roles, .inicio-faq { grid-template-columns: 1fr; }
+}

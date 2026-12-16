@@ -277,6 +277,53 @@ export default function Inicio() {
                 </div>
             </section>
 
+            <section className="inicio-section">
+                <div className="inicio-container inicio-roles">
+                    <article>
+                        <h3>Para estudiantes</h3>
+                        <ul>
+                            <li>Lecciones, videos y documentos en un solo lugar</li>
+                            <li>Evaluaciones y revisión de resultados</li>
+                            <li>Seguimiento de tu avance</li>
+                        </ul>
+                        <Link to="/registro" className="inicio-btn inicio-btn-primary">Crear mi cuenta</Link>
+                    </article>
+                    <article>
+                        <h3>Para docentes</h3>
+                        <ul>
+                            <li>Comparte cursos y contenidos educativos</li>
+                            <li>Evalúa a tus estudiantes</li>
+                            <li>Acompaña su progreso académico</li>
+                        </ul>
+                        <Link to="/login" className="inicio-btn inicio-btn-ghost">Iniciar sesión</Link>
+                    </article>
+                    <article>
+                        <h3>Verifica un certificado</h3>
+                        <p>Comprueba la validez de un certificado emitido por TechNova Learn.</p>
+                        <Link to="/verificar-certificado" className="inicio-btn inicio-btn-ghost">Verificar certificado</Link>
+                    </article>
+                </div>
+            </section>
+
+            <section className="inicio-section inicio-section-alt">
+                <div className="inicio-container">
+                    <div className="inicio-heading"><h2>Preguntas frecuentes</h2></div>
+                    <div className="inicio-faq">
+                        {[
+                            ["¿Cómo me inscribo?", "Crea tu cuenta desde el botón Registrarse y luego inicia sesión."],
+                            ["¿Puedo estudiar a mi ritmo?", "Sí. Accedes a tus contenidos según tu disponibilidad."],
+                            ["¿Cuándo obtengo mi certificado?", "Cuando cumplas los requisitos de finalización de tu curso."],
+                            ["¿Hay mentorías?", "Puedes participar en las sesiones de mentoría disponibles."],
+                        ].map(([pregunta, respuesta]) => (
+                            <details key={pregunta}>
+                                <summary>{pregunta}</summary>
+                                <p>{respuesta}</p>
+                            </details>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <section className="inicio-container inicio-cta">
                 <span className="inicio-label">Tu futuro comienza hoy</span>
 <h2>Es momento de llevar tus conocimientos al siguiente nivel.</h2>
