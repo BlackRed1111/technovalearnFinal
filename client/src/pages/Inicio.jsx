@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Inicio.css";
@@ -80,6 +79,15 @@ export default function Inicio() {
                     </Link>
 
                     <div className="inicio-nav-buttons">
+
+                        <Link
+                            to="/verificar-certificado"
+                            className="inicio-btn inicio-btn-outline inicio-btn-verificar"
+                        >
+                            <span>✓</span>
+                            Verificar certificado
+                        </Link>
+
                         <Link
                             to="/login"
                             className="inicio-btn inicio-btn-outline"
@@ -94,6 +102,7 @@ export default function Inicio() {
                             Registrarse
                             <span>→</span>
                         </Link>
+
                     </div>
 
                 </div>
@@ -104,300 +113,295 @@ export default function Inicio() {
             {/* PRESENTACIÓN PRINCIPAL */}
             {/* ========================================= */}
 
-           
-{/* ========================================= */}
-{/* PRESENTACIÓN PRINCIPAL */}
-{/* ========================================= */}
+            <section className="inicio-hero">
+                <div className="inicio-hero-orbit inicio-hero-orbit-one"></div>
+                <div className="inicio-hero-orbit inicio-hero-orbit-two"></div>
 
-<section className="inicio-hero">
-    <div className="inicio-hero-orbit inicio-hero-orbit-one"></div>
-    <div className="inicio-hero-orbit inicio-hero-orbit-two"></div>
+                <div className="inicio-container inicio-hero-content">
 
-    <div className="inicio-container inicio-hero-content">
+                    {/* MASCOTA: PINGÜINO TECHNOVA */}
+                    <div className="inicio-mascot-area">
+                        <div className="inicio-mascot-glow"></div>
 
-        {/* MASCOTA: PINGÜINO TECHNOVA */}
-        <div className="inicio-mascot-area">
-            <div className="inicio-mascot-glow"></div>
+                        <div className="inicio-mascot-bubble">
+                            ¡Hola! Aprende conmigo
+                        </div>
 
-            <div className="inicio-mascot-bubble">
-                ¡Hola! Aprende conmigo
-            </div>
+                        <div className="inicio-penguin">
+                            <svg
+                                viewBox="0 0 300 340"
+                                xmlns="http://www.w3.org/2000/svg"
+                                role="img"
+                                aria-label="Pingüino tecnológico de TechNova Learn"
+                            >
+                                <defs>
+                                    <linearGradient id="penguinBody" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stopColor="#514078" />
+                                        <stop offset="100%" stopColor="#171326" />
+                                    </linearGradient>
 
-            <div className="inicio-penguin">
-                <svg
-                    viewBox="0 0 300 340"
-                    xmlns="http://www.w3.org/2000/svg"
-                    role="img"
-                    aria-label="Pingüino tecnológico de TechNova Learn"
-                >
-                    <defs>
-                        <linearGradient id="penguinBody" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#514078" />
-                            <stop offset="100%" stopColor="#171326" />
-                        </linearGradient>
+                                    <linearGradient id="penguinPurple" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stopColor="#c5a3ff" />
+                                        <stop offset="100%" stopColor="#8251e9" />
+                                    </linearGradient>
 
-                        <linearGradient id="penguinPurple" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#c5a3ff" />
-                            <stop offset="100%" stopColor="#8251e9" />
-                        </linearGradient>
+                                    <linearGradient id="penguinBelly" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stopColor="#ffffff" />
+                                        <stop offset="100%" stopColor="#ded6f3" />
+                                    </linearGradient>
 
-                        <linearGradient id="penguinBelly" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#ffffff" />
-                            <stop offset="100%" stopColor="#ded6f3" />
-                        </linearGradient>
+                                    <filter id="penguinShadow">
+                                        <feGaussianBlur stdDeviation="9" />
+                                    </filter>
+                                </defs>
 
-                        <filter id="penguinShadow">
-                            <feGaussianBlur stdDeviation="9" />
-                        </filter>
-                    </defs>
+                                {/* Sombra */}
+                                <ellipse
+                                    cx="150"
+                                    cy="315"
+                                    rx="82"
+                                    ry="12"
+                                    fill="#000000"
+                                    opacity=".35"
+                                    filter="url(#penguinShadow)"
+                                />
 
-                    {/* Sombra */}
-                    <ellipse
-                        cx="150"
-                        cy="315"
-                        rx="82"
-                        ry="12"
-                        fill="#000000"
-                        opacity=".35"
-                        filter="url(#penguinShadow)"
-                    />
+                                {/* Mochila */}
+                                <path
+                                    d="M83 158 Q48 174 62 235 Q69 258 98 245 L112 185Z"
+                                    fill="#7545c9"
+                                    stroke="#b18aff"
+                                    strokeWidth="4"
+                                />
 
-                    {/* Mochila */}
-                    <path
-                        d="M83 158 Q48 174 62 235 Q69 258 98 245 L112 185Z"
-                        fill="#7545c9"
-                        stroke="#b18aff"
-                        strokeWidth="4"
-                    />
+                                <rect
+                                    x="67"
+                                    y="190"
+                                    width="30"
+                                    height="43"
+                                    rx="10"
+                                    fill="#a77aff"
+                                />
 
-                    <rect
-                        x="67"
-                        y="190"
-                        width="30"
-                        height="43"
-                        rx="10"
-                        fill="#a77aff"
-                    />
+                                {/* Cuerpo */}
+                                <path
+                                    d="M78 135 C78 77 109 43 151 43 C193 43 224 77 224 135 L230 251 C232 289 197 309 151 309 C105 309 70 289 72 251Z"
+                                    fill="url(#penguinBody)"
+                                    stroke="#a98aff"
+                                    strokeWidth="4"
+                                />
 
-                    {/* Cuerpo */}
-                    <path
-                        d="M78 135 C78 77 109 43 151 43 C193 43 224 77 224 135 L230 251 C232 289 197 309 151 309 C105 309 70 289 72 251Z"
-                        fill="url(#penguinBody)"
-                        stroke="#a98aff"
-                        strokeWidth="4"
-                    />
+                                {/* Barriguita */}
+                                <path
+                                    d="M105 159 C105 120 124 105 151 105 C178 105 197 120 197 159 L202 250 C203 278 180 289 151 289 C122 289 99 278 100 250Z"
+                                    fill="url(#penguinBelly)"
+                                />
 
-                    {/* Barriguita */}
-                    <path
-                        d="M105 159 C105 120 124 105 151 105 C178 105 197 120 197 159 L202 250 C203 278 180 289 151 289 C122 289 99 278 100 250Z"
-                        fill="url(#penguinBelly)"
-                    />
+                                {/* Alas */}
+                                <path
+                                    d="M79 157 Q48 168 53 215 Q57 244 87 252 L104 211Z"
+                                    fill="#29213e"
+                                    stroke="#9270d6"
+                                    strokeWidth="3"
+                                />
 
-                    {/* Alas */}
-                    <path
-                        d="M79 157 Q48 168 53 215 Q57 244 87 252 L104 211Z"
-                        fill="#29213e"
-                        stroke="#9270d6"
-                        strokeWidth="3"
-                    />
+                                <path
+                                    d="M221 157 Q252 168 247 215 Q243 244 213 252 L198 211Z"
+                                    fill="#29213e"
+                                    stroke="#9270d6"
+                                    strokeWidth="3"
+                                />
 
-                    <path
-                        d="M221 157 Q252 168 247 215 Q243 244 213 252 L198 211Z"
-                        fill="#29213e"
-                        stroke="#9270d6"
-                        strokeWidth="3"
-                    />
+                                {/* Ojos */}
+                                <ellipse cx="128" cy="120" rx="10" ry="13" fill="#211a32" />
+                                <ellipse cx="174" cy="120" rx="10" ry="13" fill="#211a32" />
 
-                    {/* Ojos */}
-                    <ellipse cx="128" cy="120" rx="10" ry="13" fill="#211a32" />
-                    <ellipse cx="174" cy="120" rx="10" ry="13" fill="#211a32" />
+                                <circle cx="131" cy="116" r="3.5" fill="white" />
+                                <circle cx="177" cy="116" r="3.5" fill="white" />
 
-                    <circle cx="131" cy="116" r="3.5" fill="white" />
-                    <circle cx="177" cy="116" r="3.5" fill="white" />
+                                {/* Pico */}
+                                <path
+                                    d="M137 139 Q151 129 165 139 L151 153Z"
+                                    fill="#ffbd70"
+                                />
 
-                    {/* Pico */}
-                    <path
-                        d="M137 139 Q151 129 165 139 L151 153Z"
-                        fill="#ffbd70"
-                    />
+                                {/* Mejillas */}
+                                <ellipse cx="111" cy="143" rx="10" ry="5" fill="#e8a6c8" opacity=".65" />
+                                <ellipse cx="191" cy="143" rx="10" ry="5" fill="#e8a6c8" opacity=".65" />
 
-                    {/* Mejillas */}
-                    <ellipse cx="111" cy="143" rx="10" ry="5" fill="#e8a6c8" opacity=".65" />
-                    <ellipse cx="191" cy="143" rx="10" ry="5" fill="#e8a6c8" opacity=".65" />
+                                {/* Auriculares */}
+                                <path
+                                    d="M88 105 Q88 56 151 56 Q214 56 214 105"
+                                    fill="none"
+                                    stroke="#a77aff"
+                                    strokeWidth="10"
+                                    strokeLinecap="round"
+                                />
 
-                    {/* Auriculares */}
-                    <path
-                        d="M88 105 Q88 56 151 56 Q214 56 214 105"
-                        fill="none"
-                        stroke="#a77aff"
-                        strokeWidth="10"
-                        strokeLinecap="round"
-                    />
+                                <rect x="78" y="98" width="20" height="38" rx="9" fill="#a77aff" />
+                                <rect x="204" y="98" width="20" height="38" rx="9" fill="#a77aff" />
 
-                    <rect x="78" y="98" width="20" height="38" rx="9" fill="#a77aff" />
-                    <rect x="204" y="98" width="20" height="38" rx="9" fill="#a77aff" />
+                                {/* Insignia TechNova */}
+                                <circle cx="151" cy="226" r="23" fill="url(#penguinPurple)" />
+                                <text
+                                    x="151"
+                                    y="234"
+                                    textAnchor="middle"
+                                    fontSize="22"
+                                    fontWeight="bold"
+                                    fill="white"
+                                >
+                                    T
+                                </text>
 
-                    {/* Insignia TechNova */}
-                    <circle cx="151" cy="226" r="23" fill="url(#penguinPurple)" />
-                    <text
-                        x="151"
-                        y="234"
-                        textAnchor="middle"
-                        fontSize="22"
-                        fontWeight="bold"
-                        fill="white"
-                    >
-                        T
-                    </text>
+                                {/* Patitas */}
+                                <path
+                                    d="M112 300 Q91 301 89 317 Q112 329 140 317 L142 307Z"
+                                    fill="#ffb96e"
+                                />
 
-                    {/* Patitas */}
-                    <path
-                        d="M112 300 Q91 301 89 317 Q112 329 140 317 L142 307Z"
-                        fill="#ffb96e"
-                    />
+                                <path
+                                    d="M160 307 L162 317 Q190 329 213 317 Q211 301 190 300Z"
+                                    fill="#ffb96e"
+                                />
 
-                    <path
-                        d="M160 307 L162 317 Q190 329 213 317 Q211 301 190 300Z"
-                        fill="#ffb96e"
-                    />
+                                {/* Detalles tecnológicos */}
+                                <circle cx="47" cy="90" r="5" fill="#b995ff" />
+                                <circle cx="255" cy="145" r="6" fill="#b995ff" />
+                                <path d="M238 58 L245 70 L259 73 L245 78 L238 91 L232 78 L218 73 L232 70Z" fill="#b995ff" />
+                                <path d="M48 265 L53 274 L63 277 L53 281 L48 291 L44 281 L34 277 L44 274Z" fill="#8d60e8" />
+                            </svg>
+                        </div>
 
-                    {/* Detalles tecnológicos */}
-                    <circle cx="47" cy="90" r="5" fill="#b995ff" />
-                    <circle cx="255" cy="145" r="6" fill="#b995ff" />
-                    <path d="M238 58 L245 70 L259 73 L245 78 L238 91 L232 78 L218 73 L232 70Z" fill="#b995ff" />
-                    <path d="M48 265 L53 274 L63 277 L53 281 L48 291 L44 281 L34 277 L44 274Z" fill="#8d60e8" />
-                </svg>
-            </div>
+                        <div className="inicio-mascot-caption">
+                            <span className="inicio-mascot-status"></span>
+                            Tu compañero de aprendizaje
+                        </div>
 
-            <div className="inicio-mascot-caption">
-                <span className="inicio-mascot-status"></span>
-                Tu compañero de aprendizaje
-            </div>
-
-            <div className="inicio-mascot-code">
-                <span>&lt;</span> Learn <span>/&gt;</span>
-            </div>
-        </div>
-
-        {/* TEXTO CENTRAL */}
-        <div className="inicio-hero-text">
-
-            <span className="inicio-label">
-                <span className="inicio-label-dot"></span>
-                PLATAFORMA DE APRENDIZAJE ONLINE
-            </span>
-
-            <h1>
-                Aprende nuevas habilidades,
-                <span> construye tu futuro.</span>
-            </h1>
-
-            <p className="inicio-hero-description">
-                Descubre nuevas oportunidades de aprendizaje
-                con TechNova Learn. Accede a cursos, desarrolla
-                tus conocimientos, realiza evaluaciones y
-                alcanza tus objetivos.
-            </p>
-
-            <div className="inicio-hero-buttons">
-                <Link
-                    to="/registro"
-                    className="inicio-btn inicio-btn-primary inicio-btn-large"
-                >
-                    Comenzar ahora <span>→</span>
-                </Link>
-
-                <a
-                    href="#cursos"
-                    className="inicio-btn inicio-btn-secondary inicio-btn-large"
-                >
-                    Explorar cursos
-                </a>
-            </div>
-
-            <div className="inicio-hero-note">
-                <span>✦</span>
-                Aprende a tu propio ritmo, desde cualquier lugar.
-            </div>
-
-            <div className="inicio-hero-trust">
-                <span>✓</span> Cursos organizados
-                <span>✓</span> Seguimiento académico
-            </div>
-        </div>
-
-        {/* PANEL VISUAL DERECHO */}
-        <div className="inicio-hero-visual">
-
-            <div className="inicio-visual-glow"></div>
-
-            <div className="inicio-visual-card">
-
-                <div className="inicio-visual-top">
-                    <div className="inicio-visual-dots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                        <div className="inicio-mascot-code">
+                            <span>&lt;</span> Learn <span>/&gt;</span>
+                        </div>
                     </div>
-                    <span>TECHNOVA LEARN</span>
-                </div>
 
-                <div className="inicio-visual-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
-                        alt="Aprendizaje y tecnología"
-                    />
-                </div>
+                    {/* TEXTO CENTRAL */}
+                    <div className="inicio-hero-text">
 
-                <div className="inicio-visual-info">
-                    <div>
-                        <span className="inicio-visual-tag">
-                            LEARNING PLATFORM
+                        <span className="inicio-label">
+                            <span className="inicio-label-dot"></span>
+                            PLATAFORMA DE APRENDIZAJE ONLINE
                         </span>
 
-                        <h3>
-                            Tu siguiente nivel
-                            comienza aquí.
-                        </h3>
+                        <h1>
+                            Aprende nuevas habilidades,
+                            <span> construye tu futuro.</span>
+                        </h1>
+
+                        <p className="inicio-hero-description">
+                            Descubre nuevas oportunidades de aprendizaje
+                            con TechNova Learn. Accede a cursos, desarrolla
+                            tus conocimientos, realiza evaluaciones y
+                            alcanza tus objetivos.
+                        </p>
+
+                        <div className="inicio-hero-buttons">
+                            <Link
+                                to="/registro"
+                                className="inicio-btn inicio-btn-primary inicio-btn-large"
+                            >
+                                Comenzar ahora <span>→</span>
+                            </Link>
+
+                            <a
+                                href="#cursos"
+                                className="inicio-btn inicio-btn-secondary inicio-btn-large"
+                            >
+                                Explorar cursos
+                            </a>
+                        </div>
+
+                        <div className="inicio-hero-note">
+                            <span>✦</span>
+                            Aprende a tu propio ritmo, desde cualquier lugar.
+                        </div>
+
+                        <div className="inicio-hero-trust">
+                            <span>✓</span> Cursos organizados
+                            <span>✓</span> Seguimiento académico
+                        </div>
                     </div>
 
-                    <div className="inicio-visual-symbol">
-                        &lt;/&gt;
+                    {/* PANEL VISUAL DERECHO */}
+                    <div className="inicio-hero-visual">
+
+                        <div className="inicio-visual-glow"></div>
+
+                        <div className="inicio-visual-card">
+
+                            <div className="inicio-visual-top">
+                                <div className="inicio-visual-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <span>TECHNOVA LEARN</span>
+                            </div>
+
+                            <div className="inicio-visual-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+                                    alt="Aprendizaje y tecnología"
+                                />
+                            </div>
+
+                            <div className="inicio-visual-info">
+                                <div>
+                                    <span className="inicio-visual-tag">
+                                        LEARNING PLATFORM
+                                    </span>
+
+                                    <h3>
+                                        Tu siguiente nivel
+                                        comienza aquí.
+                                    </h3>
+                                </div>
+
+                                <div className="inicio-visual-symbol">
+                                    &lt;/&gt;
+                                </div>
+                            </div>
+
+                            <div className="inicio-visual-progress">
+                                <span></span>
+                            </div>
+                        </div>
+
+                        {/* Tarjeta flotante superior */}
+                        <div className="inicio-floating-card inicio-floating-top">
+                            <span className="inicio-floating-icon">✦</span>
+                            <div>
+                                <strong>Aprendizaje continuo</strong>
+                                <small>Desarrolla tu potencial</small>
+                            </div>
+                        </div>
+
+                        {/* Tarjeta flotante inferior */}
+                        <div className="inicio-floating-card inicio-floating-bottom">
+                            <span className="inicio-floating-icon">✓</span>
+                            <div>
+                                <strong>Tu progreso importa</strong>
+                                <small>Avanza paso a paso</small>
+                            </div>
+                        </div>
+
+                        <div className="inicio-visual-decoration">
+                            <span>01</span>
+                            <span>02</span>
+                            <span>03</span>
+                        </div>
                     </div>
+
                 </div>
-
-                <div className="inicio-visual-progress">
-                    <span></span>
-                </div>
-            </div>
-
-            {/* Tarjeta flotante superior */}
-            <div className="inicio-floating-card inicio-floating-top">
-                <span className="inicio-floating-icon">✦</span>
-                <div>
-                    <strong>Aprendizaje continuo</strong>
-                    <small>Desarrolla tu potencial</small>
-                </div>
-            </div>
-
-            {/* Tarjeta flotante inferior */}
-            <div className="inicio-floating-card inicio-floating-bottom">
-                <span className="inicio-floating-icon">✓</span>
-                <div>
-                    <strong>Tu progreso importa</strong>
-                    <small>Avanza paso a paso</small>
-                </div>
-            </div>
-
-            <div className="inicio-visual-decoration">
-                <span>01</span>
-                <span>02</span>
-                <span>03</span>
-            </div>
-        </div>
-
-    </div>
-</section>
+            </section>
 
 
             {/* ========================================= */}
@@ -890,6 +894,7 @@ export default function Inicio() {
                             <h4>Plataforma</h4>
 
                             <Link to="/">Inicio</Link>
+                            <Link to="/verificar-certificado">Verificar certificado</Link>
                             <Link to="/login">Iniciar sesión</Link>
                             <Link to="/registro">Registrarse</Link>
 

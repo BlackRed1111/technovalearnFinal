@@ -73,7 +73,6 @@ export default function EstudianteCertificaciones() {
             enlace.remove();
 
             window.URL.revokeObjectURL(url);
-
         } catch (err) {
             alert(err.message || "No se pudo descargar el certificado.");
         } finally {
@@ -99,7 +98,7 @@ export default function EstudianteCertificaciones() {
             <main className="certificaciones-pagina">
                 <div className="certificaciones-cargando">
                     <div className="certificaciones-spinner"></div>
-                    <p>Consultando tus certificados...</p>
+                    <p>Preparando tu colección de certificados...</p>
                 </div>
             </main>
         );
@@ -113,6 +112,7 @@ export default function EstudianteCertificaciones() {
                     <h2>No se pudieron cargar tus certificados</h2>
                     <p>{error}</p>
                     <button onClick={cargarCertificados}>
+                        <span>↻</span>
                         Intentar nuevamente
                     </button>
                 </div>
@@ -122,42 +122,60 @@ export default function EstudianteCertificaciones() {
 
     return (
         <main className="certificaciones-pagina">
-
             <header className="certificaciones-encabezado">
-                <div>
+                <div className="certificaciones-encabezado-texto">
                     <span className="certificaciones-etiqueta">
-                        TUS LOGROS EN TECHNOVA
+                        <span className="certificaciones-etiqueta-punto"></span>
+                        TU TRAYECTORIA DE APRENDIZAJE
                     </span>
 
-                    <h1>Mis certificaciones</h1>
+                    <h1>
+                        Mis <span>certificaciones</span>
+                    </h1>
 
                     <p>
-                        Aquí encontrarás los certificados que obtienes
-                        al completar satisfactoriamente tus cursos.
+                        Cada certificado representa un objetivo alcanzado,
+                        conocimientos adquiridos y tu compromiso con el
+                        aprendizaje.
                     </p>
                 </div>
 
                 <div className="certificaciones-icono-principal">
-                    ✧
+                    <div className="certificaciones-icono-anillo">
+                        <span>✧</span>
+                    </div>
+                    <div className="certificaciones-icono-brillo"></div>
                 </div>
             </header>
 
             <section className="certificaciones-resumen">
                 <article className="certificaciones-resumen-card">
-                    <span className="certificaciones-resumen-icono">✧</span>
+                    <div className="certificaciones-resumen-icono">
+                        <span>♜</span>
+                    </div>
 
                     <div>
                         <strong>{certificados.length}</strong>
                         <span>Certificados obtenidos</span>
                     </div>
+
+                    <div className="certificaciones-resumen-decoracion">
+                        01
+                    </div>
                 </article>
 
                 <article className="certificaciones-resumen-card">
-                    <span className="certificaciones-resumen-icono">✓</span>
+                    <div className="certificaciones-resumen-icono">
+                        <span>✓</span>
+                    </div>
 
                     <div>
                         <strong>100%</strong>
-                        <span>Finalización requerida</span>
+                        <span>Requisito de finalización</span>
+                    </div>
+
+                    <div className="certificaciones-resumen-decoracion">
+                        02
                     </div>
                 </article>
             </section>
@@ -166,46 +184,68 @@ export default function EstudianteCertificaciones() {
                 <div className="certificaciones-listado-encabezado">
                     <div>
                         <span className="certificaciones-etiqueta">
-                            RECONOCIMIENTOS
+                            <span className="certificaciones-etiqueta-punto"></span>
+                            RECONOCIMIENTOS ACADÉMICOS
                         </span>
 
-                        <h2>Mis certificados</h2>
+                        <h2>Tu colección de logros</h2>
 
                         <p>
-                            Tus logros académicos emitidos automáticamente.
+                            Certificados oficiales emitidos por TechNova Learn.
                         </p>
+                    </div>
+
+                    <div className="certificaciones-total">
+                        <span>{certificados.length}</span>
+                        <small>
+                            {certificados.length === 1
+                                ? "CERTIFICADO"
+                                : "CERTIFICADOS"}
+                        </small>
                     </div>
                 </div>
 
                 {certificados.length === 0 ? (
                     <div className="certificaciones-vacio">
-                        <div className="certificaciones-vacio-icono">
-                            ◈
+                        <div className="certificaciones-vacio-ilustracion">
+                            <div className="certificaciones-vacio-circulo">
+                                <span>♜</span>
+                            </div>
+                            <span className="certificaciones-vacio-destello">
+                                ✦
+                            </span>
                         </div>
+
+                        <span className="certificaciones-vacio-etiqueta">
+                            TU PRÓXIMO LOGRO TE ESPERA
+                        </span>
 
                         <h3>Aún no tienes certificados</h3>
 
                         <p>
-                            Cuando completes el 100% de las actividades
-                            y apruebes todas las evaluaciones obligatorias
-                            de un curso, tu certificado se generará
-                            automáticamente.
+                            Cuando completes el 100% de las actividades y
+                            apruebes todas las evaluaciones obligatorias de
+                            un curso, recibirás automáticamente tu certificado.
                         </p>
 
-                        <span>
-                            Continúa aprendiendo para conseguir tu primer logro.
-                        </span>
+                        <div className="certificaciones-vacio-pie">
+                            <span>✧</span>
+                            Continúa aprendiendo y consigue tu primer reconocimiento.
+                        </div>
                     </div>
                 ) : (
                     <div className="certificaciones-grid">
-                        {certificados.map((certificado) => (
+                        {certificados.map((certificado, indice) => (
                             <article
                                 className="certificado-card"
                                 key={certificado.CertificadoID}
                             >
                                 <div className="certificado-card-superior">
-                                    <div className="certificado-emblema">
-                                        <span>✧</span>
+                                    <div className="certificado-card-numero">
+                                        CERTIFICADO
+                                        <strong>
+                                            {String(indice + 1).padStart(2, "0")}
+                                        </strong>
                                     </div>
 
                                     <span className="certificado-estado">
@@ -214,43 +254,92 @@ export default function EstudianteCertificaciones() {
                                     </span>
                                 </div>
 
+                                <div className="certificado-vista">
+                                    <div className="certificado-vista-marco">
+                                        <div className="certificado-vista-esquina certificado-vista-esquina-1"></div>
+                                        <div className="certificado-vista-esquina certificado-vista-esquina-2"></div>
+                                        <div className="certificado-vista-esquina certificado-vista-esquina-3"></div>
+                                        <div className="certificado-vista-esquina certificado-vista-esquina-4"></div>
+
+                                        <div className="certificado-vista-logo">
+                                            <span>✧</span>
+                                            <strong>TECHNOVA</strong>
+                                            <small>LEARN</small>
+                                        </div>
+
+                                        <div className="certificado-vista-linea"></div>
+
+                                        <span className="certificado-vista-titulo">
+                                            CERTIFICADO DE
+                                        </span>
+
+                                        <h3>FINALIZACIÓN</h3>
+
+                                        <p>{certificado.NombreCurso}</p>
+
+                                        <div className="certificado-vista-sello">
+                                            <span>✧</span>
+                                            <small>VALIDADO</small>
+                                        </div>
+
+                                        <div className="certificado-vista-pie">
+                                            RECONOCIMIENTO ACADÉMICO
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div className="certificado-card-contenido">
                                     <span className="certificaciones-etiqueta">
-                                        TECHNOVA LEARN
+                                        TU RECONOCIMIENTO
                                     </span>
 
                                     <h3>{certificado.NombreCurso}</h3>
 
                                     <p>
-                                        Certificado de finalización del curso.
+                                        Certificado de finalización del curso
+                                        emitido por TechNova Learn.
                                     </p>
 
                                     <div className="certificado-fecha">
-                                        <span>FECHA DE EMISIÓN</span>
-                                        <strong>
-                                            {formatearFecha(
-                                                certificado.FechaEmision
-                                            )}
-                                        </strong>
+                                        <div className="certificado-dato-icono">
+                                            ◷
+                                        </div>
+
+                                        <div>
+                                            <span>FECHA DE EMISIÓN</span>
+                                            <strong>
+                                                {formatearFecha(
+                                                    certificado.FechaEmision
+                                                )}
+                                            </strong>
+                                        </div>
                                     </div>
 
                                     <div className="certificado-codigo">
-                                        <span>CÓDIGO DE VERIFICACIÓN</span>
+                                        <div className="certificado-codigo-encabezado">
+                                            <span>CÓDIGO DE AUTENTICIDAD</span>
+                                            <span className="certificado-codigo-seguro">
+                                                <span></span>
+                                                REGISTRADO
+                                            </span>
+                                        </div>
 
-                                        <div>
+                                        <div className="certificado-codigo-valor">
                                             <small>
-                                                {certificado.CodigoVerificacion}
+                                                {certificado.CodigoVerificacion || "No disponible"}
                                             </small>
 
                                             <button
                                                 type="button"
                                                 title="Copiar código"
+                                                disabled={!certificado.CodigoVerificacion}
                                                 onClick={() =>
                                                     copiarCodigo(
                                                         certificado.CodigoVerificacion
                                                     )
                                                 }
                                             >
+                                                <span>▢</span>
                                                 Copiar
                                             </button>
                                         </div>
@@ -262,14 +351,21 @@ export default function EstudianteCertificaciones() {
                                         type="button"
                                         className="certificado-descargar"
                                         disabled={
-                                            descargando ===
-                                            certificado.CertificadoID
+                                            descargando === certificado.CertificadoID
                                         }
                                         onClick={() => descargar(certificado)}
                                     >
-                                        {descargando === certificado.CertificadoID
-                                            ? "Preparando PDF..."
-                                            : "↓ Descargar certificado"}
+                                        {descargando === certificado.CertificadoID ? (
+                                            <>
+                                                <span className="certificado-boton-spinner"></span>
+                                                Preparando PDF...
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span>↓</span>
+                                                Descargar certificado PDF
+                                            </>
+                                        )}
                                     </button>
 
                                     <a
@@ -279,8 +375,17 @@ export default function EstudianteCertificaciones() {
                                         target="_blank"
                                         rel="noreferrer"
                                         className="certificado-verificar"
+                                        onClick={(e) => {
+                                            if (!certificado.CodigoVerificacion) {
+                                                e.preventDefault();
+                                            }
+                                        }}
                                     >
+                                        <span>✓</span>
                                         Verificar autenticidad
+                                        <span className="certificado-verificar-flecha">
+                                            ↗
+                                        </span>
                                     </a>
                                 </div>
                             </article>
