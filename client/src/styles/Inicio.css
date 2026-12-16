@@ -292,3 +292,41 @@
     .inicio-escena .inicio-penguin { max-width: 190px; }
     .inicio-hero p { font-size: 15px; }
 }
+/* Descripciones enriquecidas de cursos */
+.inicio-course-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.inicio-course-description p {
+    margin: 0 0 8px;
+    color: inherit;
+}
+
+.inicio-course-description p:last-child {
+    margin-bottom: 0;
+}
+
+.inicio-course-description strong,
+.inicio-course-description b {
+    font-weight: 700;
+}
+
+.inicio-course-description em,
+.inicio-course-description i {
+    font-style: italic;
+}
+
+.inicio-course-description ul,
+.inicio-course-description ol {
+    padding-left: 22px;
+    margin: 8px 0;
+}
+
+.inicio-course-description img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
