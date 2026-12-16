@@ -492,7 +492,7 @@ function EditorTexto({ value, onChange }) {
       <EditorContent editor={editor} />
 
       <div className="contenido-editor-pie">
-        Editor de contenido educativo · Los cambios se guardan al guardar la lección.
+        Editor de contenido educativo · Los cambios se guardan al guardar el contenido.
       </div>
     </div>
   );
@@ -706,6 +706,13 @@ export default function DocenteContenido() {
     }));
   }
 
+  function manejarCambioDescripcion(valor) {
+    setFormulario((anterior) => ({
+      ...anterior,
+      descripcion: valor
+    }));
+  }
+
   function manejarCambioTexto(valor) {
     setFormulario((anterior) => ({
       ...anterior,
@@ -822,6 +829,11 @@ export default function DocenteContenido() {
       tipoFormulario === "LECCION" ||
       tipoFormulario === "EDITAR_LECCION";
 
+    if (!formulario.titulo.trim()) {
+      setError("Escribe el título del contenido.");
+      return;
+    }
+
     if (esLeccion) {
       const textoLimpio = DOMPurify.sanitize(
         formulario.textoContenido || ""
@@ -869,14 +881,19 @@ export default function DocenteContenido() {
       const datos = {
         tipoContenido: esLeccion ? "LECCION" : "MODULO",
         titulo: formulario.titulo.trim(),
-        descripcion: formulario.descripcion.trim(),
+
+        // Guardar la descripción enriquecida como HTML sanitizado.
+        descripcion: DOMPurify.sanitize(
+          formulario.descripcion || ""
+        ),
+
         orden: Number(formulario.orden)
       };
 
       if (esLeccion) {
         datos.contenidoPadreID = moduloSeleccionado.ContenidoID;
 
-        // Guardar HTML sanitizado.
+        // Guardar HTML sanitizado del material educativo.
         datos.textoContenido = DOMPurify.sanitize(
           formulario.textoContenido || ""
         );
@@ -1271,17 +1288,20 @@ export default function DocenteContenido() {
                 />
               </label>
 
-              <label className="contenido-campo contenido-campo-completo">
+              <div className="contenido-campo contenido-campo-completo">
                 <span>Descripción</span>
 
-                <textarea
-                  name="descripcion"
+                <p className="contenido-editor-ayuda">
+                  Da formato a la descripción con diferentes fuentes,
+                  tamaños, colores, alineaciones, listas y tablas.
+                </p>
+
+                <EditorTexto
+                  key={`${tipoFormulario}-${contenidoEditando?.ContenidoID || "nuevo"}-descripcion`}
                   value={formulario.descripcion}
-                  onChange={manejarCambio}
-                  placeholder="Describe brevemente este contenido..."
-                  rows={3}
+                  onChange={manejarCambioDescripcion}
                 />
-              </label>
+              </div>
 
               {tipoFormulario !== "MODULO" && (
                 <>
@@ -1294,7 +1314,7 @@ export default function DocenteContenido() {
                     </p>
 
                     <EditorTexto
-                      key={contenidoEditando?.ContenidoID || "nueva-leccion"}
+                      key={`${contenidoEditando?.ContenidoID || "nueva-leccion"}-material`}
                       value={formulario.textoContenido}
                       onChange={manejarCambioTexto}
                     />
@@ -1466,9 +1486,16 @@ export default function DocenteContenido() {
 
                     <h3>{modulo.Titulo}</h3>
 
-                    <p>
-                      {modulo.Descripcion || "Sin descripción disponible."}
-                    </p>
+                    {modulo.Descripcion ? (
+                      <div
+                        className="contenido-texto contenido-descripcion-rich"
+                        dangerouslySetInnerHTML={{
+                          __html: DOMPurify.sanitize(modulo.Descripcion)
+                        }}
+                      />
+                    ) : (
+                      <p>Sin descripción disponible.</p>
+                    )}
 
                     <div className="contenido-modulo-meta">
                       <span>▷</span>
@@ -1517,9 +1544,16 @@ export default function DocenteContenido() {
 
                         <strong>{leccion.Titulo}</strong>
 
-                        <p>
-                          {leccion.Descripcion || "Sin descripción disponible."}
-                        </p>
+                        {leccion.Descripcion ? (
+                          <div
+                            className="contenido-texto contenido-descripcion-rich"
+                            dangerouslySetInnerHTML={{
+                              __html: DOMPurify.sanitize(leccion.Descripcion)
+                            }}
+                          />
+                        ) : (
+                          <p>Sin descripción disponible.</p>
+                        )}
 
                         {leccion.TextoContenido && (
                           <details className="contenido-detalles">

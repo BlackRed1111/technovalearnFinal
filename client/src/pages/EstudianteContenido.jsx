@@ -1,5 +1,7 @@
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import DOMPurify from "dompurify";
 
 import {
   obtenerContenidosCursoEstudiante,
@@ -12,6 +14,20 @@ import {
 } from "../services/estudianteService";
 
 import "../styles/EstudianteContenido.css";
+
+// =====================================================
+// UTILIDADES
+// =====================================================
+
+function renderizarHTMLSeguro(contenido) {
+  if (contenido === null || contenido === undefined || contenido === "") {
+    return "";
+  }
+
+  return {
+    __html: DOMPurify.sanitize(String(contenido))
+  };
+}
 
 function obtenerUrlEmbed(enlace) {
   if (!enlace) return null;
@@ -102,6 +118,10 @@ function formatearTiempo(segundos) {
 
   return `${formato(minutos)}:${formato(segundosRestantes)}`;
 }
+
+// =====================================================
+// COMPONENTE PRINCIPAL
+// =====================================================
 
 export default function EstudianteContenido() {
   const { cursoId } = useParams();
@@ -1202,10 +1222,18 @@ export default function EstudianteContenido() {
 
             <h1>{curso?.NombreCurso || "Contenido del curso"}</h1>
 
-            <p>
-              {curso?.Descripcion ||
-                "Explora los módulos y continúa con tu aprendizaje."}
-            </p>
+            {curso?.Descripcion ? (
+              <div
+                className="aprendizaje-descripcion-rich"
+                dangerouslySetInnerHTML={renderizarHTMLSeguro(
+                  curso.Descripcion
+                )}
+              />
+            ) : (
+              <p>
+                Explora los módulos y continúa con tu aprendizaje.
+              </p>
+            )}
 
             <div className="aprendizaje-progreso">
               <div className="aprendizaje-progreso-info">
@@ -1311,7 +1339,12 @@ export default function EstudianteContenido() {
                     <h2>{seleccionado.Titulo}</h2>
 
                     {seleccionado.Descripcion && (
-                      <p>{seleccionado.Descripcion}</p>
+                      <div
+                        className="aprendizaje-descripcion-rich"
+                        dangerouslySetInnerHTML={renderizarHTMLSeguro(
+                          seleccionado.Descripcion
+                        )}
+                      />
                     )}
                   </div>
 
@@ -1320,9 +1353,12 @@ export default function EstudianteContenido() {
                     <>
                       <div className="aprendizaje-texto">
                         {seleccionado.TextoContenido ? (
-                          <div className="aprendizaje-texto-contenido">
-                            {seleccionado.TextoContenido}
-                          </div>
+                          <div
+                            className="aprendizaje-texto-contenido"
+                            dangerouslySetInnerHTML={renderizarHTMLSeguro(
+                              seleccionado.TextoContenido
+                            )}
+                          />
                         ) : (
                           <div className="aprendizaje-sin-texto">
                             Esta lección no tiene texto educativo.
