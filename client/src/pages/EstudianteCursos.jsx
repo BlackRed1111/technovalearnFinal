@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import DOMPurify from "dompurify";
 
 import {
   obtenerCursosDisponiblesEstudiante,
@@ -8,6 +9,14 @@ import {
 } from "../services/estudianteService";
 
 import "../styles/EstudianteCursos.css";
+
+function sanitizarDescripcion(html) {
+  if (!html) return "";
+
+  return DOMPurify.sanitize(String(html), {
+    USE_PROFILES: { html: true }
+  });
+}
 
 export default function EstudianteCursos() {
   const navigate = useNavigate();
@@ -517,10 +526,17 @@ export default function EstudianteCursos() {
 
                       <h3>{curso.NombreCurso}</h3>
 
-                      <p className="curso-card-descripcion">
-                        {curso.Descripcion ||
-                          "Desarrolla nuevas habilidades con este programa de aprendizaje."}
-                      </p>
+                      <div className="curso-card-descripcion">
+                        {curso.Descripcion ? (
+                          <div
+                            dangerouslySetInnerHTML={{
+                              __html: sanitizarDescripcion(curso.Descripcion)
+                            }}
+                          />
+                        ) : (
+                          "Desarrolla nuevas habilidades con este programa de aprendizaje."
+                        )}
+                      </div>
 
                       {/* PROGRESO */}
                       {inscrito && (

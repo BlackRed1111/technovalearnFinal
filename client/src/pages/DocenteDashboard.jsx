@@ -1,12 +1,21 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import DOMPurify from "dompurify";
 
 import { useAuth } from "../context/AuthContext";
 import { obtenerDashboardDocente } from "../services/docenteService";
 import { obtenerCursosDocente } from "../services/cursoService";
 
 import "../styles/DocenteDashboard.css";
+
+function sanitizarDescripcion(html) {
+  if (!html) return "";
+
+  return DOMPurify.sanitize(String(html), {
+    USE_PROFILES: { html: true }
+  });
+}
 
 export default function DocenteDashboard() {
   const { usuario, logout } = useAuth();
@@ -211,9 +220,17 @@ export default function DocenteDashboard() {
 
                   <h3>{curso.Nombre}</h3>
 
-                  <p className="docente-descripcion">
-                    {curso.Descripcion || "Sin descripción disponible."}
-                  </p>
+                  <div className="docente-descripcion">
+                    {curso.Descripcion ? (
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: sanitizarDescripcion(curso.Descripcion)
+                        }}
+                      />
+                    ) : (
+                      "Sin descripción disponible."
+                    )}
+                  </div>
 
                   <div className="docente-curso-datos">
 
